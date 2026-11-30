@@ -337,3 +337,9 @@ Copy `/workspace/checkpoints`, `/workspace/out` and `/workspace/logs` off the bo
 - **Offer gone** — re-run `vastai search offers …` and create with a new id; the rest of the recipe is unchanged.
 - **CPU `gpu=0`** — supported in the pinned fork for smoke tests; full landscape training wants a V100-class GPU.
 - **`/opt/bin/export-genre.sh: not found`** — the running Vast image predates the Miniconda bake-in. Rebuild + push `tylercope/art-dcgan-torch7:cuda9`, then create a new instance (or recreate) from that tag. Do not hand-bootstrap Miniconda on the rental unless you are stuck on an old image mid-export.
+
+---
+
+## License
+
+The files in this repository are released under the MIT license (see [`LICENSE`](LICENSE)). The image also contains art-DCGAN under its own modified BSD license, which adds that outputs of Barrat’s pre-trained models may not be sold or used for profit. The WikiArt images are for non-commercial research only.
