@@ -38,6 +38,8 @@ Published image used in this guide:
 tylercope/art-dcgan-torch7:cuda9
 ```
 
+`cuda9` moves when the image is rebuilt. For an exact match, use a dated tag or digest from [`VERSIONS.md`](VERSIONS.md).
+
 Compatible GPUs for this CUDA 9 image: **Tesla V100** (preferred), also Pascal cards (1080 Ti, Titan Xp, P100, …). Not RTX 30-series+.
 
 ---
@@ -336,6 +338,7 @@ Copy `/workspace/checkpoints`, `/workspace/out` and `/workspace/logs` off the bo
 - **Disk full mid-run** — raise `--disk` on create, lower checkpoint retention (`keepempty` / larger `saveIter`).
 - **Offer gone** — re-run `vastai search offers …` and create with a new id; the rest of the recipe is unchanged.
 - **CPU `gpu=0`** — supported in the pinned fork for smoke tests; full landscape training wants a V100-class GPU.
+- **Older images** — `cuda9-20261129` lacks `/opt/bin/log-summary.sh` and the `seed` option of `generate.lua`, which is then ignored without an error. Copy `scripts/log-summary.sh` over with `scp`, and once training has finished update the code with `git -C /opt/art-DCGAN fetch origin && git -C /opt/art-DCGAN checkout a8b797171d7fddc9b369116cce6b578ed2d1432b`.
 - **`/opt/bin/export-genre.sh: not found`** — the running Vast image predates the Miniconda bake-in. Rebuild + push `tylercope/art-dcgan-torch7:cuda9`, then create a new instance (or recreate) from that tag. Do not hand-bootstrap Miniconda on the rental unless you are stuck on an old image mid-export.
 
 ---

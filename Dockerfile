@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # art-DCGAN (Torch7) for CUDA 9.0 + cuDNN 7, linux/amd64.
 # Official nvidia/cuda:9.0-cudnn7-devel-ubuntu16.04 is gone; use historical mirror.
-ARG BASE=ezyang/cuda:9.0-cudnn7-devel-ubuntu16.04-20180318
+ARG BASE=ezyang/cuda:9.0-cudnn7-devel-ubuntu16.04-20180318@sha256:1af9e0ade5c47b5cbbfa4846d226dda1428786ad2175e9cf163f9f148c273797
 FROM ${BASE}
 
 ENV DEBIAN_FRONTEND=noninteractive
@@ -73,9 +73,9 @@ RUN luarocks install display || ( \
       && rm -rf /tmp/display \
     )
 
-# art-DCGAN — tylercope repro fork (CPU gpu=0 fix, WikiArt UA, weights note)
+# art-DCGAN — tylercope repro fork (CPU gpu=0 fix, WikiArt UA, generate seed)
 ARG ART_DCGAN_REPO=https://github.com/tylercope/art-DCGAN.git
-ARG ART_DCGAN_COMMIT=37087f06bb815a1e2f365fcd0150237c3b6ef908
+ARG ART_DCGAN_COMMIT=a8b797171d7fddc9b369116cce6b578ed2d1432b
 RUN git clone "${ART_DCGAN_REPO}" /opt/art-DCGAN \
     && cd /opt/art-DCGAN \
     && git checkout "${ART_DCGAN_COMMIT}"

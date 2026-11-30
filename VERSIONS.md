@@ -20,7 +20,7 @@ Pinned inputs for `tylercope/art-dcgan-torch7:cuda9`.
 |------|-----|--------|
 | `torch/distro` | pin | `0219027e6c4644a0ba5c5bf137c989a0a8c9e01b` |
 | `soumith/cudnn.torch` | `R7` | `f53fc2b365421155c102066db60674fb9b802ec2` |
-| `tylercope/art-DCGAN` | `repro/torch7-docker-2026` | `37087f06bb815a1e2f365fcd0150237c3b6ef908` |
+| `tylercope/art-DCGAN` | `repro/torch7-docker-2026` | `a8b797171d7fddc9b369116cce6b578ed2d1432b` |
 | `robbiebarrat/art-DCGAN` (upstream) | `master` | `43b99ad480fb4a9e942fca58b6c8a6bfa48e1d12` |
 | `fmassa/optimize-net` | pin | `d380df067126f14ea3e1a0d35f21c322e957e804` |
 
@@ -28,10 +28,15 @@ Pinned inputs for `tylercope/art-dcgan-torch7:cuda9`.
 
 | Item | Value |
 |------|-------|
-| Hub tag | `tylercope/art-dcgan-torch7:cuda9` |
-| Hub digest (wikiart bake-in) | `sha256:fae23780d228cee5a2ef4b46becad3b8b9540ffbc43d4539585a41a069bb9edf` |
+| Hub repository | `tylercope/art-dcgan-torch7` |
 | Lua | PUC-Rio Lua 5.1 (`TORCH_LUA_VERSION=LUA51`) |
 | CUDA archs | `sm_61` (Pascal), `sm_70` (Volta / V100) |
+
+`cuda9` moves with each rebuild. Dated tags do not.
+
+| Tag | Digest | art-DCGAN commit | Notes |
+|-----|--------|------------------|-------|
+| `cuda9-20261129` | `sha256:fae23780d228cee5a2ef4b46becad3b8b9540ffbc43d4539585a41a069bb9edf` | `37087f0` | Used for the first `niter=776` landscape run |
 
 ## Dataset export (baked into image)
 
