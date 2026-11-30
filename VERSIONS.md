@@ -1,0 +1,58 @@
+# Versions
+
+Pinned inputs for `tylercope/art-dcgan-torch7:cuda9`.
+
+## Base image
+
+| Item | Value |
+|------|-------|
+| Requested tag | `nvidia/cuda:9.0-cudnn7-devel-ubuntu16.04` |
+| Status | Missing from Docker Hub (as of 2026-11) |
+| Fallback | `ezyang/cuda:9.0-cudnn7-devel-ubuntu16.04-20180318` |
+| Fallback digest | `sha256:1af9e0ade5c47b5cbbfa4846d226dda1428786ad2175e9cf163f9f148c273797` |
+| Platform | `linux/amd64` |
+| CUDA / cuDNN | 9.0 / 7 |
+| Host glibc | 2.23 (Ubuntu 16.04) |
+
+## Git pins
+
+| Repo | Ref | Commit |
+|------|-----|--------|
+| `torch/distro` | pin | `0219027e6c4644a0ba5c5bf137c989a0a8c9e01b` |
+| `soumith/cudnn.torch` | `R7` | `f53fc2b365421155c102066db60674fb9b802ec2` |
+| `tylercope/art-DCGAN` | `repro/torch7-docker-2026` | `37087f06bb815a1e2f365fcd0150237c3b6ef908` |
+| `robbiebarrat/art-DCGAN` (upstream) | `master` | `43b99ad480fb4a9e942fca58b6c8a6bfa48e1d12` |
+| `fmassa/optimize-net` | pin | `d380df067126f14ea3e1a0d35f21c322e957e804` |
+
+## Image
+
+| Item | Value |
+|------|-------|
+| Hub tag | `tylercope/art-dcgan-torch7:cuda9` |
+| Lua | PUC-Rio Lua 5.1 (`TORCH_LUA_VERSION=LUA51`) |
+| CUDA archs | `sm_61` (Pascal), `sm_70` (Volta / V100) |
+
+## Dataset export (baked into image)
+
+| Item | Value |
+|------|-------|
+| Miniconda installer | `Miniconda3-py39_4.12.0-Linux-x86_64.sh` |
+| Install prefix | `/opt/miniconda` |
+| Conda env | `wikiart` (Python 3.9) |
+| Wrapper | `/opt/bin/export-genre.sh` |
+| Exporter | `/opt/bin/export_huggan_wikiart_genre.py` |
+| Hugging Face | [`huggan/wikiart`](https://huggingface.co/datasets/huggan/wikiart) (~81 444 examples) |
+
+### Pip pins (`scripts/requirements-data.txt`, `--only-binary=:all:`)
+
+| Package | Version |
+|---------|---------|
+| `numpy` | `1.24.4` |
+| `pandas` | `2.0.3` |
+| `pyarrow` | `12.0.1` |
+| `Pillow` | `10.0.1` |
+| `fsspec` | `2023.6.0` |
+| `huggingface_hub` | `0.16.4` |
+| `datasets` | `2.14.7` |
+
+Current Miniconda installers need glibc ≥ 2.28 and will not run on this base; keep the 4.12.0 pin.

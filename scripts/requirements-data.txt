@@ -1,0 +1,10 @@
+# Pinned into the image under conda env `wikiart` (see Dockerfile / VERSIONS.md).
+# Binary wheels only (manylinux2014 cp39) — Ubuntu 16.04 / glibc 2.23 host.
+# Install: python -m pip install --only-binary=:all: -r scripts/requirements-data.txt
+numpy==1.24.4
+pandas==2.0.3
+pyarrow==12.0.1
+Pillow==10.0.1
+fsspec==2023.6.0
+huggingface_hub==0.16.4
+datasets==2.14.7

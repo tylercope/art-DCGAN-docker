@@ -1,0 +1,10 @@
+.git
+work
+*.md
+.env
+*.t7
+*.png
+*.jpg
+*.jpeg
+.dockerignore
+Dockerfile

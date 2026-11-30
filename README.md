@@ -1,0 +1,232 @@
+# art-DCGAN-docker
+
+Reproduce Robbie Barrat’s [art-DCGAN](https://github.com/robbiebarrat/art-DCGAN) (Torch7) in a CUDA 9 / cuDNN 7 Docker image, train on a rented Tesla V100 (Vast.ai), and generate sample grids.
+
+This repo is the **Docker + ops recipe**. The Lua training code comes from the pinned fork [`tylercope/art-DCGAN`](https://github.com/tylercope/art-DCGAN) (Barrat upstream plus small runtime fixes). Pins live in [`VERSIONS.md`](VERSIONS.md).
+
+WikiArt data is for **non-commercial research** only — see [huggan/wikiart](https://huggingface.co/datasets/huggan/wikiart) and WikiArt.org terms.
+
+---
+
+## What you need
+
+- Docker (linux/amd64 image; Apple Silicon works with Rosetta amd64 emulation)
+- A [Vast.ai](https://vast.ai) account + CLI (`pip install vastai`), with SSH key attached in the Vast console
+- A Docker Hub login if you build/push your own tag (or pull the published image below)
+- Optional: Python 3.9+ on your laptop only if you prefer to export the dataset locally (the image already ships the exporter)
+
+Published image used in this guide:
+
+```text
+tylercope/art-dcgan-torch7:cuda9
+```
+
+Compatible GPUs for this CUDA 9 image: **Tesla V100** (preferred), also Pascal cards (1080 Ti, Titan Xp, P100, …). Not RTX 30-series+.
+
+---
+
+## 1. Build or pull the image
+
+```bash
+# pull
+docker pull tylercope/art-dcgan-torch7:cuda9
+
+# or build (Apple Silicon: ensure Rosetta for amd64 is on)
+docker buildx build --platform linux/amd64 \
+  -t art-dcgan-torch7:cuda9 \
+  -t tylercope/art-dcgan-torch7:cuda9 \
+  --load .
+```
+
+Optional smoke on CPU (no GPU):
+
+```bash
+docker run --rm --platform linux/amd64 tylercope/art-dcgan-torch7:cuda9 \
+  th -e "require 'torch'; require 'nn'; print(torch.randn(2,2))"
+```
+
+---
+
+## 2. Rent a Vast.ai GPU
+
+Install/auth the CLI, then search for a verified V100:
+
+```bash
+pip install vastai
+vastai set api-key <YOUR_KEY>          # or paste key in ~/.vast_api_key
+
+vastai search offers \
+  'gpu_name=Tesla_V100 num_gpus=1 rentable=true verified=true reliability>0.98' \
+  -o 'dph'
+```
+
+Create an instance with **enough disk** for the HF genre export + checkpoints. **80 GB** is the comfortable default for landscape + `niter=776` / `saveIter=25`; **40 GB** can work if you delete prior runs and run `keepempty` so only a few checkpoints remain.
+
+```bash
+# replace OFFER_ID with a row from search (prefer a Quebec / CA V100 when available)
+vastai create instance OFFER_ID \
+  --image tylercope/art-dcgan-torch7:cuda9 \
+  --disk 80 \
+  --ssh --direct
+```
+
+Wait until status is `running`, then note SSH from `vastai show instances` (direct `root@IP -p PORT`, or the `sshN.vast.ai` proxy).
+
+```bash
+# example shape — use your instance’s IP/port
+ssh -p PORT root@IP
+nvidia-smi
+```
+
+On the instance, once:
+
+```bash
+mkdir -p /workspace/data /workspace/checkpoints /workspace/out /workspace/logs
+rm -rf /opt/art-DCGAN/checkpoints
+ln -sfn /workspace/checkpoints /opt/art-DCGAN/checkpoints
+# keepempty.sh is already at /opt/art-DCGAN/keepempty.sh in the image
+```
+
+---
+
+## 3. Export a genre corpus from Hugging Face WikiArt
+
+Barrat’s loader expects:
+
+```text
+<DATA_ROOT>/
+  images/
+    *.jpg
+```
+
+### Preferred — already in the image
+
+After `docker pull tylercope/art-dcgan-torch7:cuda9` (or a rebuild that includes the Miniconda layer), the instance has a pinned conda env and exporter. On the GPU host:
+
+```bash
+rm -rf /workspace/data/landscape
+/opt/bin/export-genre.sh --genre landscape --output-dir /workspace/data/landscape
+```
+
+No Miniconda bootstrap, no `scp` of scripts, no `pip install` on the rental. Pins live in [`VERSIONS.md`](VERSIONS.md) / `scripts/requirements-data.txt`.
+
+Landscape is on the order of **~15k+** JPEGs (several GB). Run it in `tmux` if you want to detach.
+
+Other genres: `abstract_painting`, `cityscape`, `genre_painting`, `illustration`, `nude_painting`, `portrait`, `religious_painting`, `sketch_and_study`, `still_life`, `Unknown Genre`.
+
+Only `images/` may sit under `DATA_ROOT`. Extra sibling folders are treated as extra classes and will break training if they contain non-JPEGs.
+
+### Optional — export on your laptop
+
+If you prefer to build `DATA_ROOT` locally and upload:
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+python -m pip install --only-binary=:all: -r scripts/requirements-data.txt
+python scripts/export_huggan_wikiart_genre.py \
+  --genre landscape \
+  --output-dir ./data/landscape
+# then rsync/scp ./data/landscape to /workspace/data/landscape on the instance
+```
+
+---
+
+## 4. Train
+
+SSH in and start training in `tmux`. Barrat-like width with the **main.lua defaults** `ndf=40` / `ngf=160` (discriminator : generator filter counts), landscape run through **epoch 776**:
+
+```bash
+ssh -p PORT root@IP
+tmux new -s landscape
+cd /opt/art-DCGAN
+
+export PATH=/opt/torch/install/bin:$PATH
+export LD_LIBRARY_PATH=/opt/torch/install/lib:$LD_LIBRARY_PATH
+
+DATA_ROOT=/workspace/data/landscape dataset=folder gpu=1 display=0 \
+  ndf=40 ngf=160 batchSize=64 noise=normal nz=100 fineSize=128 \
+  niter=776 saveIter=25 nThreads=4 name=landscape \
+  th main.lua 2>&1 | tee /workspace/logs/landscape_train_776.log
+```
+
+Detach with `Ctrl-b d`. Reattach: `tmux attach -t landscape`.
+
+| Knob | Value | Notes |
+|------|-------|--------|
+| `ndf` / `ngf` | `40` / `160` | Barrat defaults in `main.lua` (~1:4). Upstream README often shows `50`/`150`; this recipe uses the Lua defaults. |
+| `niter` | `776` | Full schedule for this repro. |
+| `saveIter` | `25` | Checkpoint every 25 epochs → `landscape_<epoch>_net_{G,D}.t7`. |
+| `batchSize` | `64` | Barrat recommendation. |
+| `noise` / `nz` | `normal` / `100` | |
+| `fineSize` | `128` | 128×128 outputs. |
+
+Checkpoints are large (~500 MB generator + ~55 MB discriminator each). Keep disk in check with `scripts/keepempty.sh` in a second pane (newest `KEEP` pairs, default 3):
+
+```bash
+cd /opt/art-DCGAN/checkpoints   # symlink → /workspace/checkpoints
+while true; do KEEP=3 bash /opt/art-DCGAN/keepempty.sh; sleep 300; done
+```
+
+Rough time on a V100: prior ~3.5k-image scrape was tens of seconds per epoch; HF landscape is several× larger — plan on **many hours to a day+** for 776 epochs.
+
+---
+
+## 5. Generate a sample grid
+
+After a checkpoint exists (e.g. epoch 776, or an intermediate):
+
+```bash
+cd /opt/art-DCGAN
+export PATH=/opt/torch/install/bin:$PATH
+export LD_LIBRARY_PATH=/opt/torch/install/lib:$LD_LIBRARY_PATH
+
+gpu=1 display=0 batchSize=36 noisetype=normal nz=100 \
+  net=/workspace/checkpoints/landscape_776_net_G.t7 \
+  name=/workspace/out/landscape_776_gen \
+  th generate.lua
+# → /workspace/out/landscape_776_gen.png  (36 × 128×128 tiles)
+```
+
+Pull it down:
+
+```bash
+scp -P PORT root@IP:/workspace/out/landscape_776_gen.png .
+```
+
+---
+
+## 6. Stop spending
+
+```bash
+vastai stop instance INSTANCE_ID      # preserve disk; still may incur storage
+vastai destroy instance INSTANCE_ID   # delete disk permanently
+```
+
+Copy `/workspace/checkpoints` and `/workspace/out` off the box with `rsync`/`scp` before destroy.
+
+---
+
+## Layout
+
+| Path | Role |
+|------|------|
+| `Dockerfile` | Torch7 + CUDA 9 + pinned art-DCGAN + Miniconda `wikiart` env |
+| `start.sh` | Keepalive / optional SSH for RunPod-style hosts |
+| `VERSIONS.md` | Base image, git commits, Miniconda / pip pins |
+| `scripts/export_huggan_wikiart_genre.py` | HF WikiArt → `DATA_ROOT/images` (also `/opt/bin/…` in image) |
+| `scripts/export-genre.sh` | Activates conda env + runs exporter (`/opt/bin/export-genre.sh`) |
+| `scripts/requirements-data.txt` | Pinned binary wheels for the exporter |
+| `scripts/keepempty.sh` | Retain newest N checkpoint pairs (`/opt/art-DCGAN/keepempty.sh`) |
+| `/opt/art-DCGAN` in the image | Training / generate code (do not put under `/workspace`) |
+| `/opt/miniconda` in the image | Miniconda + `wikiart` env for dataset export only |
+| `/workspace` on the GPU host | Data, checkpoints, logs, outputs |
+
+---
+
+## Troubleshooting
+
+- **`Not a JPEG file: starts with 0x47 0x49`** — a GIF (or other) landed under `DATA_ROOT`. Remove it; keep only `images/*.jpg` under `DATA_ROOT`.
+- **Disk full mid-run** — raise `--disk` on create, lower checkpoint retention (`keepempty` / larger `saveIter`).
+- **Offer gone** — re-run `vastai search offers …` and create with a new id; the rest of the recipe is unchanged.
+- **CPU `gpu=0`** — supported in the pinned fork for smoke tests; full landscape training wants a V100-class GPU.
+- **`/opt/bin/export-genre.sh: not found`** — the running Vast image predates the Miniconda bake-in. Rebuild + push `tylercope/art-dcgan-torch7:cuda9`, then create a new instance (or recreate) from that tag. Do not hand-bootstrap Miniconda on the rental unless you are stuck on an old image mid-export.
