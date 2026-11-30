@@ -226,6 +226,7 @@ Copy `/workspace/checkpoints` and `/workspace/out` off the box with `rsync`/`scp
 ## Troubleshooting
 
 - **`Not a JPEG file: starts with 0x47 0x49`** — a GIF (or other) landed under `DATA_ROOT`. Remove it; keep only `images/*.jpg` under `DATA_ROOT`.
+- **Stale dataset cache** — if you replace images under the same `DATA_ROOT`, delete `/opt/art-DCGAN/cache/*` before training or the loader may keep the old file list / size.
 - **Disk full mid-run** — raise `--disk` on create, lower checkpoint retention (`keepempty` / larger `saveIter`).
 - **Offer gone** — re-run `vastai search offers …` and create with a new id; the rest of the recipe is unchanged.
 - **CPU `gpu=0`** — supported in the pinned fork for smoke tests; full landscape training wants a V100-class GPU.
