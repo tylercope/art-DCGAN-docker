@@ -60,7 +60,7 @@ vastai search offers \
   -o 'dph'
 ```
 
-Create an instance with **enough disk** for the HF genre export + checkpoints. **80 GB** is the comfortable default for landscape + `niter=776` / `saveIter=25`; **40 GB** can work if you delete prior runs and run `keepempty` so only a few checkpoints remain.
+Create an instance with **enough disk** for the HF genre export + checkpoints. **80 GB** leaves room for several runs; **40 GB** is enough for the landscape corpus (about 11 GB) and the eight checkpoint pairs of the run below (about 5 GB).
 
 ```bash
 # replace OFFER_ID with a row from search (prefer a Quebec / CA V100 when available)
@@ -148,7 +148,7 @@ export LD_LIBRARY_PATH=/opt/torch/install/lib:$LD_LIBRARY_PATH
 
 DATA_ROOT=/workspace/data/landscape dataset=folder gpu=1 display=0 \
   ndf=40 ngf=160 batchSize=64 noise=normal nz=100 fineSize=128 \
-  niter=776 saveIter=25 nThreads=4 name=landscape \
+  niter=776 saveIter=97 nThreads=4 name=landscape \
   th main.lua 2>&1 | tee /workspace/logs/landscape_train_776.log
 ```
 
@@ -158,19 +158,18 @@ Detach with `Ctrl-b d`. Reattach: `tmux attach -t landscape`.
 |------|-------|--------|
 | `ndf` / `ngf` | `40` / `160` | Barrat defaults in `main.lua` (~1:4). Upstream README often shows `50`/`150`; this recipe uses the Lua defaults. |
 | `niter` | `776` | Full schedule for this repro. |
-| `saveIter` | `25` | Checkpoint every 25 epochs → `landscape_<epoch>_net_{G,D}.t7`. |
+| `saveIter` | `97` | 776 = 8 × 97, so checkpoints land on 97, 194, …, 776 → `landscape_<epoch>_net_{G,D}.t7`. `main.lua` saves only when the epoch divides by `saveIter` and not at the end of the run, so a value that does not divide `niter` leaves the last epochs unsaved. |
 | `batchSize` | `64` | Barrat recommendation. |
 | `noise` / `nz` | `normal` / `100` | |
 | `fineSize` | `128` | 128×128 outputs. |
 
-Checkpoints are large (~500 MB generator + ~55 MB discriminator each). Keep disk in check with `scripts/keepempty.sh` in a second pane (newest `KEEP` pairs, default 3):
+Checkpoints are large: about 590 MB for the generator and 35 MB for the discriminator at these widths. The eight pairs take about 5 GB, so nothing needs pruning. If you save more often, run `scripts/keepempty.sh` in a second pane. It keeps the newest `KEEP` pairs per run name (default 3) and never removes the epochs listed in `MILESTONES`:
 
 ```bash
-cd /opt/art-DCGAN/checkpoints   # symlink → /workspace/checkpoints
-while true; do KEEP=3 bash /opt/art-DCGAN/keepempty.sh; sleep 300; done
+while true; do KEEP=3 MILESTONES="100 200 400" bash /opt/art-DCGAN/keepempty.sh; sleep 300; done
 ```
 
-Rough time on a V100 with ~13k landscape images: ~170 s/epoch (~0.8 s/batch × 208 batches) → on the order of **~36 hours** for `niter=776` (plus checkpoint I/O). Keep `keepempty` running so the 40–80 GB disk does not fill.
+Rough time on a V100 with ~13k landscape images: ~170 s/epoch (~0.8 s/batch × 208 batches) → on the order of **~36 hours** for `niter=776` (plus checkpoint I/O).
 
 ---
 
