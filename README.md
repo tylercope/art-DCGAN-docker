@@ -80,7 +80,7 @@ vastai search offers \
 Create an instance with **enough disk** for the HF genre export + checkpoints. **80 GB** leaves room for several runs; **40 GB** is enough for the landscape corpus (about 11 GB) and the eight checkpoint pairs of the run below (about 5 GB).
 
 ```bash
-# replace OFFER_ID with a row from search (prefer a Quebec / CA V100 when available)
+# replace OFFER_ID with a row from search
 vastai create instance OFFER_ID \
   --image tylercope/art-dcgan-torch7:cuda9 \
   --disk 80 \
