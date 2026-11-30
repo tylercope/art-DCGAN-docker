@@ -8,6 +8,23 @@ WikiArt data is for **non-commercial research** only — see [huggan/wikiart](ht
 
 ---
 
+## What this reproduces
+
+This is a re-training with Barrat’s published code, not a copy of his network. The Google Drive links to his trained networks no longer resolve, so there is no original network to check the result against. His published sample grids are what is left to compare with.
+
+| | Barrat, August 2017 | This recipe |
+|---|---|---|
+| Code | art-DCGAN | the same at `43b99ad`, plus the fixes listed in the [fork](https://github.com/tylercope/art-DCGAN) |
+| Stack | Torch7; hardware not recorded | Torch7 at a pinned commit, CUDA 9, cuDNN 7, PUC-Rio Lua 5.1 in place of LuaJIT, Tesla V100 |
+| Data | his own scrape of WikiArt’s landscape genre, [about 14,000 paintings](https://www.artnome.com/news/2018/3/29/ai-art-just-got-awesome) by his account | the `landscape` class of [huggan/wikiart](https://huggingface.co/datasets/huggan/wikiart), 13,358 paintings |
+| `ndf` / `ngf` | not recorded; the README’s example uses 50 / 150, `main.lua` defaults to 40 / 160 | 40 / 160 |
+| Epochs | the published checkpoint was named [`landscapes_776`](https://github.com/robbiebarrat/art-DCGAN/issues/3) | 776 |
+| Seed | random, never published | random, printed in the log |
+
+Two runs of this recipe will not match each other image for image either: `main.lua` draws a new seed for every run, the loader threads race, and GPU training is not bit-reproducible. What can be compared is the kind of image the network makes after the same amount of training.
+
+---
+
 ## What you need
 
 - Docker (linux/amd64 image; Apple Silicon works with Rosetta amd64 emulation)
@@ -110,7 +127,7 @@ rm -rf /workspace/data/landscape
 
 No Miniconda bootstrap, no `scp` of scripts, no `pip install` on the rental. Pins live in [`VERSIONS.md`](VERSIONS.md) / `scripts/requirements-data.txt`.
 
-Landscape is on the order of **~15k+** JPEGs (several GB). Run it in `tmux` if you want to detach.
+Landscape is **13,358** JPEGs, about 11 GB. Run it in `tmux` if you want to detach. The exporter reads the dataset revision pinned in [`VERSIONS.md`](VERSIONS.md) and ends by printing a hash of the files it wrote.
 
 Other genres: `abstract_painting`, `cityscape`, `genre_painting`, `illustration`, `nude_painting`, `portrait`, `religious_painting`, `sketch_and_study`, `still_life`, `Unknown Genre`.
 
@@ -130,7 +147,9 @@ rsync -av --progress -e 'ssh -p PORT' \
   work/data/landscape_hf/images/ root@IP:/workspace/data/landscape/images/
 ```
 
-This run’s HF landscape export was **13358** JPEGs (~11 GB) — about 3.7× the prior 3585-image scrape.
+### Why not Barrat’s scraper
+
+Barrat’s README builds the corpus with `genre-scraper.py`. WikiArt’s genre listings now stop at about 3,600 works: a landscape scrape in November 2026 returned 3,585 images, while the site counts about 24,000 landscapes. Upstream issues [#18](https://github.com/robbiebarrat/art-DCGAN/issues/18) (2018) and [#27](https://github.com/robbiebarrat/art-DCGAN/issues/27) (2020) report the same ceiling. `scripts/scrape_wikiart_genre.py` is the scraper used for that test; it needs `beautifulsoup4` and `lxml` and is not part of the image. The Hugging Face dataset is an older research copy of WikiArt, and its landscape class is close to the size Barrat reported.
 
 ---
 
@@ -183,8 +202,8 @@ Detach with `Ctrl-b d`. Reattach: `tmux attach -t landscape`.
 
 | Knob | Value | Notes |
 |------|-------|--------|
-| `ndf` / `ngf` | `40` / `160` | Barrat defaults in `main.lua` (~1:4). Upstream README often shows `50`/`150`; this recipe uses the Lua defaults. |
-| `niter` | `776` | Full schedule for this repro. |
+| `ndf` / `ngf` | `40` / `160` | Barrat defaults in `main.lua` (~1:4). Upstream README often shows `50`/`150`; this recipe uses the Lua defaults. A pilot with `50`/`150` stalled (see below). |
+| `niter` | `776` | The epoch in the name of Barrat’s published landscape checkpoint. |
 | `saveIter` | `97` | 776 = 8 × 97, so checkpoints land on 97, 194, …, 776 → `landscape_<epoch>_net_{G,D}.t7`. `main.lua` saves only when the epoch divides by `saveIter` and not at the end of the run, so a value that does not divide `niter` leaves the last epochs unsaved. |
 | `batchSize` | `64` | Barrat recommendation. |
 | `noise` / `nz` | `normal` / `100` | |
@@ -278,6 +297,7 @@ Copy `/workspace/checkpoints`, `/workspace/out` and `/workspace/logs` off the bo
 | `scripts/export_huggan_wikiart_genre.py` | HF WikiArt → `DATA_ROOT/images` (also `/opt/bin/…` in image) |
 | `scripts/export-genre.sh` | Activates conda env + runs exporter (`/opt/bin/export-genre.sh`) |
 | `scripts/requirements-data.txt` | Pinned binary wheels for the exporter |
+| `scripts/scrape_wikiart_genre.py` | WikiArt genre scraper, kept for reference; not in the image |
 | `scripts/log-summary.sh` | Seed, stall count and loss means from a training log (`/opt/bin/log-summary.sh`) |
 | `scripts/keepempty.sh` | Retain newest N checkpoint pairs (`/opt/art-DCGAN/keepempty.sh`) |
 | `/opt/art-DCGAN` in the image | Training / generate code (do not put under `/workspace`) |
