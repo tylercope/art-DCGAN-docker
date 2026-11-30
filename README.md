@@ -274,6 +274,28 @@ Pull it down:
 scp -P PORT root@IP:/workspace/out/landscape_776_gen.png .
 ```
 
+### Grids across training
+
+Every call to `generate.lua` draws new noise unless `seed` is set. With a fixed seed the same 36 latent points are rendered at every checkpoint:
+
+```bash
+for e in 97 194 291 388 485 582 679 776; do
+  gpu=1 display=0 batchSize=36 noisetype=normal nz=100 seed=1 \
+    net=/workspace/checkpoints/landscape_${e}_net_G.t7 \
+    name=/workspace/out/landscape_${e}_gen \
+    th generate.lua
+done
+```
+
+Copy the grids down and stack the first row of each into one figure (needs Pillow; the venv from step 3 has it):
+
+```bash
+mkdir -p work/out
+scp -P PORT 'root@IP:/workspace/out/landscape_*_gen.png' work/out/
+python3 scripts/make_progress_figure.py --out work/out/progress.png \
+  $(for e in 97 194 291 388 485 582 679 776; do echo $e:work/out/landscape_${e}_gen.png; done)
+```
+
 ---
 
 ## 6. Stop spending
@@ -300,6 +322,7 @@ Copy `/workspace/checkpoints`, `/workspace/out` and `/workspace/logs` off the bo
 | `scripts/scrape_wikiart_genre.py` | WikiArt genre scraper, kept for reference; not in the image |
 | `scripts/log-summary.sh` | Seed, stall count and loss means from a training log (`/opt/bin/log-summary.sh`) |
 | `scripts/keepempty.sh` | Retain newest N checkpoint pairs (`/opt/art-DCGAN/keepempty.sh`) |
+| `scripts/make_progress_figure.py` | Stack the first row of several sample grids into one figure (run locally) |
 | `/opt/art-DCGAN` in the image | Training / generate code (do not put under `/workspace`) |
 | `/opt/miniconda` in the image | Miniconda + `wikiart` env for dataset export only |
 | `/workspace` on the GPU host | Data, checkpoints, logs, outputs |
