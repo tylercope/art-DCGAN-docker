@@ -136,6 +136,33 @@ This run’s HF landscape export was **13358** JPEGs (~11 GB) — about 3.7× th
 
 ## 4. Train
 
+### Smoke run
+
+Before the long run, train one short epoch and generate from it. A wrong `DATA_ROOT`, a stale cache or a GPU the image cannot use shows up here in a few minutes instead of hours in.
+
+```bash
+ssh -p PORT root@IP
+cd /opt/art-DCGAN
+
+export PATH=/opt/torch/install/bin:$PATH
+export LD_LIBRARY_PATH=/opt/torch/install/lib:$LD_LIBRARY_PATH
+
+DATA_ROOT=/workspace/data/landscape dataset=folder gpu=1 display=0 \
+  niter=1 ntrain=1280 saveIter=1 name=smoke \
+  th main.lua
+
+gpu=1 display=0 batchSize=36 \
+  net=/workspace/checkpoints/smoke_1_net_G.t7 \
+  name=/workspace/out/smoke \
+  th generate.lua
+
+rm /workspace/checkpoints/smoke_1_net_*.t7 /workspace/out/smoke.png
+```
+
+`ntrain=1280` cuts the epoch to 20 batches. The grid is noise; what matters is that both commands finish.
+
+### Full run
+
 SSH in and start training in `tmux`. Barrat-like width with the **main.lua defaults** `ndf=40` / `ngf=160` (discriminator : generator filter counts), landscape run through **epoch 776**:
 
 ```bash
@@ -171,6 +198,39 @@ while true; do KEEP=3 MILESTONES="100 200 400" bash /opt/art-DCGAN/keepempty.sh;
 
 Rough time on a V100 with ~13k landscape images: ~170 s/epoch (~0.8 s/batch × 208 batches) → on the order of **~36 hours** for `niter=776` (plus checkpoint I/O).
 
+### Check the run is alive
+
+A DCGAN can stall. The discriminator becomes certain about every image, the loss saturates and neither network learns. The log then shows `Err_G: 27.6310` and `Err_D: 0.0000` on every update. Torch’s `BCECriterion` adds 1e-12 inside the logarithm, so 27.63 = −ln(1e-12) is the largest value the loss can take.
+
+A pilot run for this repo (3,585 scraped images, `ndf=50 ngf=150` as in the upstream README’s example) was in that state from before epoch 5 until somewhere between epochs 75 and 80 of 100, then recovered on its own. Three quarters of the run trained nothing.
+
+Check after the first few epochs, and again whenever you look in:
+
+```bash
+/opt/bin/log-summary.sh /workspace/logs/landscape_train_776.log
+```
+
+It prints the seed, the number of stalled updates, the mean time per epoch and the mean losses every fifth epoch. A live run has no stalled updates; in the pilot’s healthy stretch the means were about `Err_D` 1.2 and `Err_G` 1.3. If the stalled count is climbing, stop the run and start it again. The seed is drawn at random, so a restart is a different run. If it stalls again, give the discriminator fewer filters relative to the generator, which is the upstream README’s advice for this failure.
+
+### If the run is interrupted
+
+Resume from the newest pair of checkpoints. Epoch numbering restarts at 1, so a continuation under the same name would overwrite the first run’s files: give it its own name and the number of epochs still to run. The optimizer state is not saved, so the continuation starts with a fresh one.
+
+```bash
+DATA_ROOT=/workspace/data/landscape dataset=folder gpu=1 display=0 \
+  batchSize=64 noise=normal nz=100 fineSize=128 \
+  netG=/workspace/checkpoints/landscape_388_net_G.t7 \
+  netD=/workspace/checkpoints/landscape_388_net_D.t7 \
+  niter=388 saveIter=97 nThreads=4 name=landscape_r2 \
+  th main.lua 2>&1 | tee /workspace/logs/landscape_r2_train.log
+```
+
+`landscape_r2_97` is then epoch 485 of the whole run and `landscape_r2_388` is epoch 776. `ndf` and `ngf` have no effect when checkpoints are loaded.
+
+### Loader threads
+
+Each loader thread builds a whole batch by itself, and `nThreads=4` is the script’s default. Every log line reports the time for the update (`Time`) and the part of it spent waiting for data (`DataTime`). If the two are close, the run is waiting on JPEG decoding, not the GPU, and more threads should shorten it: set `nThreads` to the number of cores (`nproc`).
+
 ---
 
 ## 5. Generate a sample grid
@@ -204,7 +264,7 @@ vastai stop instance INSTANCE_ID      # preserve disk; still may incur storage
 vastai destroy instance INSTANCE_ID   # delete disk permanently
 ```
 
-Copy `/workspace/checkpoints` and `/workspace/out` off the box with `rsync`/`scp` before destroy.
+Copy `/workspace/checkpoints`, `/workspace/out` and `/workspace/logs` off the box with `rsync`/`scp` before destroy.
 
 ---
 
