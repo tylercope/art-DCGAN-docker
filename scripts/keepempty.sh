@@ -1,27 +1,23 @@
 #!/bin/bash
 # Keep only the newest N checkpoint pairs per experiment name.
-# Barrat-style disk hygiene for long niter runs (saveIter=25 → many .t7 files).
+# Epochs listed in MILESTONES are never removed.
 #
 # Usage (on the GPU host, second tmux pane or cron):
 #   KEEP=3 bash /opt/art-DCGAN/keepempty.sh
-#   # or:
-#   KEEP=3 bash scripts/keepempty.sh /workspace/checkpoints
+#   KEEP=3 MILESTONES="100 200 400" bash scripts/keepempty.sh /workspace/checkpoints
 #
 # Default directory: /opt/art-DCGAN/checkpoints (often a symlink → /workspace/checkpoints)
 
 set -euo pipefail
 KEEP=${KEEP:-3}
+MILESTONES=" ${MILESTONES:-} "
 DIR=${1:-/opt/art-DCGAN/checkpoints}
 cd "$DIR" || exit 1
 
-shopt -s nullglob
-for g in *_net_G.t7; do
-  :
-done
-
-prefixes=$(ls *_net_G.t7 2>/dev/null | sed -E 's/_[0-9]+_net_G\.t7$//' | sort -u || true)
+prefixes=$(ls | sed -nE 's/_[0-9]+_net_G\.t7$//p' | sort -u)
 for prefix in $prefixes; do
-  epochs=$(ls ${prefix}_*_net_G.t7 2>/dev/null | sed -E 's/.*_([0-9]+)_net_G\.t7$/\1/' | sort -n)
+  # match <prefix>_<epoch> exactly, so "landscape" does not pick up "landscape_b_25"
+  epochs=$(ls | sed -nE "s/^${prefix}_([0-9]+)_net_G\.t7$/\1/p" | sort -n)
   count=$(echo "$epochs" | wc -w | tr -d ' ')
   if [ "$count" -le "$KEEP" ]; then
     continue
@@ -29,6 +25,7 @@ for prefix in $prefixes; do
   # drop oldest, keep newest KEEP
   drop=$(echo "$epochs" | head -n "$((count - KEEP))")
   for e in $drop; do
+    case "$MILESTONES" in *" $e "*) continue ;; esac
     rm -f "${prefix}_${e}_net_G.t7" "${prefix}_${e}_net_D.t7"
     echo "removed ${prefix}_${e}"
   done
