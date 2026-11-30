@@ -29,6 +29,7 @@ Pinned inputs for `tylercope/art-dcgan-torch7:cuda9`.
 | Item | Value |
 |------|-------|
 | Hub tag | `tylercope/art-dcgan-torch7:cuda9` |
+| Hub digest (wikiart bake-in) | `sha256:fae23780d228cee5a2ef4b46becad3b8b9540ffbc43d4539585a41a069bb9edf` |
 | Lua | PUC-Rio Lua 5.1 (`TORCH_LUA_VERSION=LUA51`) |
 | CUDA archs | `sm_61` (Pascal), `sm_70` (Volta / V100) |
 
