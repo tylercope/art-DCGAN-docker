@@ -43,6 +43,8 @@ Pinned inputs for `tylercope/art-dcgan-torch7:cuda9`.
 | Wrapper | `/opt/bin/export-genre.sh` |
 | Exporter | `/opt/bin/export_huggan_wikiart_genre.py` |
 | Hugging Face | [`huggan/wikiart`](https://huggingface.co/datasets/huggan/wikiart) (~81 444 examples) |
+| Dataset revision | `d559852d2b232e0fcf195e775866964f0564f2b5` (2023-03-22) |
+| `landscape` class | 13 358 images |
 
 ### Pip pins (`scripts/requirements-data.txt`, `--only-binary=:all:`)
 

@@ -15,9 +15,13 @@ Non-commercial research use only (WikiArt / huggan terms).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import io
 import sys
 from pathlib import Path
+
+DEFAULT_REPO = "huggan/wikiart"
+DEFAULT_REVISION = "d559852d2b232e0fcf195e775866964f0564f2b5"
 
 GENRES = [
     "abstract_painting",
@@ -72,8 +76,13 @@ def main() -> int:
     )
     parser.add_argument(
         "--repo",
-        default="huggan/wikiart",
+        default=DEFAULT_REPO,
         help="Hugging Face dataset id",
+    )
+    parser.add_argument(
+        "--revision",
+        default=None,
+        help=f"Dataset commit on the Hub (default for {DEFAULT_REPO}: {DEFAULT_REVISION[:12]})",
     )
     args = parser.parse_args()
 
@@ -91,10 +100,14 @@ def main() -> int:
     out_images = args.output_dir / "images"
     out_images.mkdir(parents=True, exist_ok=True)
 
-    print(f"streaming {args.repo} train split; keeping genre={args.genre!r}", flush=True)
+    revision = args.revision or (DEFAULT_REVISION if args.repo == DEFAULT_REPO else None)
+    print(
+        f"streaming {args.repo}@{revision or 'main'} train split; keeping genre={args.genre!r}",
+        flush=True,
+    )
     print(f"writing JPEGs under {out_images.resolve()}", flush=True)
 
-    ds = load_dataset(args.repo, split="train", streaming=True)
+    ds = load_dataset(args.repo, split="train", streaming=True, revision=revision)
     genre_names = GENRES
     try:
         # Prefer the dataset's own ClassLabel names when present
@@ -108,6 +121,7 @@ def main() -> int:
     saved = 0
     seen = 0
     skipped = 0
+    manifest = hashlib.sha256()
     try:
         for row in ds:
             seen += 1
@@ -129,12 +143,12 @@ def main() -> int:
                 continue
 
             # Reject non-JPEG payloads that somehow wrote
-            with open(path, "rb") as f:
-                magic = f.read(3)
-            if magic != b"\xff\xd8\xff":
+            data = path.read_bytes()
+            if data[:3] != b"\xff\xd8\xff":
                 path.unlink(missing_ok=True)
                 skipped += 1
                 continue
+            manifest.update(f"{hashlib.sha256(data).hexdigest()}  {path.name}\n".encode())
 
             saved += 1
             if saved % 100 == 0:
@@ -146,6 +160,8 @@ def main() -> int:
         raise
 
     print(f"done. saved={saved} scanned={seen} skipped={skipped}", flush=True)
+    # same value as: cd images && ls | LC_ALL=C sort | xargs sha256sum | sha256sum
+    print(f"corpus sha256: {manifest.hexdigest()}", flush=True)
     print(f"DATA_ROOT={args.output_dir.resolve()}", flush=True)
     return 0 if saved else 2
 
