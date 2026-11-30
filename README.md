@@ -219,6 +219,7 @@ Copy `/workspace/checkpoints` and `/workspace/out` off the box with `rsync`/`scp
 | `scripts/export_huggan_wikiart_genre.py` | HF WikiArt → `DATA_ROOT/images` (also `/opt/bin/…` in image) |
 | `scripts/export-genre.sh` | Activates conda env + runs exporter (`/opt/bin/export-genre.sh`) |
 | `scripts/requirements-data.txt` | Pinned binary wheels for the exporter |
+| `scripts/log-summary.sh` | Seed, stall count and loss means from a training log (`/opt/bin/log-summary.sh`) |
 | `scripts/keepempty.sh` | Retain newest N checkpoint pairs (`/opt/art-DCGAN/keepempty.sh`) |
 | `/opt/art-DCGAN` in the image | Training / generate code (do not put under `/workspace`) |
 | `/opt/miniconda` in the image | Miniconda + `wikiart` env for dataset export only |

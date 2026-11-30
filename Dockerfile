@@ -102,9 +102,10 @@ RUN /opt/miniconda/envs/wikiart/bin/python -m pip install -U pip wheel \
 
 COPY scripts/export_huggan_wikiart_genre.py /opt/bin/export_huggan_wikiart_genre.py
 COPY scripts/export-genre.sh /opt/bin/export-genre.sh
+COPY scripts/log-summary.sh /opt/bin/log-summary.sh
 COPY scripts/keepempty.sh /opt/art-DCGAN/keepempty.sh
 RUN chmod +x /opt/bin/export_huggan_wikiart_genre.py /opt/bin/export-genre.sh \
-      /opt/art-DCGAN/keepempty.sh
+      /opt/bin/log-summary.sh /opt/art-DCGAN/keepempty.sh
 
 ENV PATH=/opt/bin:/opt/miniconda/bin:${PATH}
 
