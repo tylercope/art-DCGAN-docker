@@ -122,12 +122,15 @@ If you prefer to build `DATA_ROOT` locally and upload:
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-python -m pip install --only-binary=:all: -r scripts/requirements-data.txt
-python scripts/export_huggan_wikiart_genre.py \
+pip install -r scripts/requirements-data.txt
+python3 scripts/export_huggan_wikiart_genre.py \
   --genre landscape \
-  --output-dir ./data/landscape
-# then rsync/scp ./data/landscape to /workspace/data/landscape on the instance
+  --output-dir work/data/landscape_hf
+rsync -av --progress -e 'ssh -p PORT' \
+  work/data/landscape_hf/images/ root@IP:/workspace/data/landscape/images/
 ```
+
+This run’s HF landscape export was **13358** JPEGs (~11 GB) — about 3.7× the prior 3585-image scrape.
 
 ---
 
@@ -167,7 +170,7 @@ cd /opt/art-DCGAN/checkpoints   # symlink → /workspace/checkpoints
 while true; do KEEP=3 bash /opt/art-DCGAN/keepempty.sh; sleep 300; done
 ```
 
-Rough time on a V100: prior ~3.5k-image scrape was tens of seconds per epoch; HF landscape is several× larger — plan on **many hours to a day+** for 776 epochs.
+Rough time on a V100 with ~13k landscape images: ~170 s/epoch (~0.8 s/batch × 208 batches) → on the order of **~36 hours** for `niter=776` (plus checkpoint I/O). Keep `keepempty` running so the 40–80 GB disk does not fill.
 
 ---
 
