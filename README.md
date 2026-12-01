@@ -154,7 +154,7 @@ rm -rf /workspace/data/landscape
 
 No Miniconda bootstrap, no `scp` of scripts, no `pip install` on the rental. Pins live in [`VERSIONS.md`](VERSIONS.md) / `scripts/requirements-data.txt`.
 
-Landscape is **13,358** JPEGs, about 11 GB. Run it in `tmux` if you want to detach. The exporter reads the dataset revision pinned in [`VERSIONS.md`](VERSIONS.md) and ends by printing a hash of the files it wrote.
+Landscape is **13,358** JPEGs, about 11 GB. Run it in `tmux` if you want to detach. The exporter reads the dataset revision pinned in [`VERSIONS.md`](VERSIONS.md) and ends by printing a hash of the files it wrote. The hashes of the sets behind the [results](#results) are in `VERSIONS.md` too. An export made with other library versions can differ in its JPEG bytes, and so in its hash, while showing the same pictures.
 
 Other genres: `abstract_painting`, `cityscape`, `genre_painting`, `illustration`, `nude_painting`, `portrait`, `religious_painting`, `sketch_and_study`, `still_life`, `Unknown Genre`.
 

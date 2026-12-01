@@ -1,0 +1,62 @@
+{
+  gpu : 1
+  nThreads : 4
+  niter : 776
+  nz : 100
+  netG : ""
+  lr : 0.0002
+  dataset : "folder"
+  fineSize : 128
+  saveIter : 25
+  netD : ""
+  ngf : 160
+  noise : "normal"
+  batchSize : 64
+  display_id : 10
+  ndf : 40
+  beta1 : 0.5
+  loadSize : 129
+  name : "landscape"
+  display : 0
+  ntrain : inf
+}
+Random Seed: 3211	
+Starting donkey with id: 4 seed: 3215
+table: 0x7f8414000bb0
+Starting donkey with id: 1 seed: 3212
+table: 0x7f8424000bb0
+Starting donkey with id: 3 seed: 3214
+table: 0x7f8420000bb0
+Starting donkey with id: 2 seed: 3213
+table: 0x7f841c000bb0
+Loading train metadata from cache
+Loading train metadata from cache
+Loading train metadata from cache
+Loading train metadata from cache
+Dataset: folder	 Size: 	3585	
+/opt/torch/install/bin/lua: /opt/torch/install/share/lua/5.1/threads/threads.lua:183: [thread 2 callback] /opt/torch/install/share/lua/5.1/image/init.lua:367: /workspace/data/landscape/images/sw-mtm-394-991-001.jpg: No such file or directory
+stack traceback:
+	[C]: in function 'error'
+	/opt/torch/install/share/lua/5.1/image/init.lua:367: in function 'load'
+	/opt/art-DCGAN/data/donkey_folder.lua:34: in function 'loadImage'
+	/opt/art-DCGAN/data/donkey_folder.lua:54: in function </opt/art-DCGAN/data/donkey_folder.lua:52>
+	(tail call): ?
+	/opt/art-DCGAN/data/dataset.lua:341: in function </opt/art-DCGAN/data/dataset.lua:335>
+	(tail call): ?
+	(tail call): ?
+	[C]: in function 'xpcall'
+	/opt/torch/install/share/lua/5.1/threads/threads.lua:234: in function 'callback'
+	/opt/torch/install/share/lua/5.1/threads/queue.lua:65: in function </opt/torch/install/share/lua/5.1/threads/queue.lua:41>
+	[C]: in function 'pcall'
+	/opt/torch/install/share/lua/5.1/threads/queue.lua:40: in function 'dojob'
+	[string "  local Queue = require 'threads.queue'..."]:15: in main chunk
+stack traceback:
+	[C]: in function 'error'
+	/opt/torch/install/share/lua/5.1/threads/threads.lua:183: in function 'dojob'
+	/opt/art-DCGAN/data/data.lua:85: in function 'getBatch'
+	main.lua:180: in function 'opfunc'
+	/opt/torch/install/share/lua/5.1/optim/adam.lua:37: in function 'adam'
+	main.lua:236: in main chunk
+	[C]: in function 'dofile'
+	.../torch/install/lib/luarocks/rocks/trepl/scm-1/bin/th:150: in main chunk
+	[C]: ?

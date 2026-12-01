@@ -5,10 +5,10 @@ The networks in the [landscape-775 release](https://github.com/tylercope/art-DCG
 | | |
 |---|---|
 | Finished | 2026-12-01 15:07 UTC |
-| Host | Vast.ai, 1 × Tesla V100, 14 cores, 40 GB disk |
+| Host | Vast.ai, 1 × Tesla V100-SXM2-16GB, 14 cores, 40 GB disk |
 | Image | An earlier build of `tylercope/art-dcgan-torch7:cuda9`, pulled when the instance was created on 2026-11-29. It has the same Torch install as `cuda9-20261129` (the md5 over `/opt/torch/install` is `91f3ab6cbfda72e4281fe98e8ec0dcb2` in both) and the same art-DCGAN commit, but not the dataset exporter. Its digest was not recorded. |
 | Code | [`tylercope/art-DCGAN`](https://github.com/tylercope/art-DCGAN) at `37087f0` for training and `a8b7971` for the sample grids; `main.lua` is the same in both |
-| Data | `landscape` class of `huggan/wikiart` at `d559852`, 13,358 JPEGs |
+| Data | `landscape` class of `huggan/wikiart`, 13,358 JPEGs, corpus sha256 `5fc7a93d4071f56951fa2a697bf7d42f17ff8658a5d6852cb47d1051fd6aeb55`. Exported on the instance on 2026-11-30 with `scripts/export_huggan_wikiart_genre.py` as of `1ac29ff`, which reads the head of the dataset (`d559852`, unchanged since 2023-03-22), in a Python environment set up by hand whose package versions were not recorded. |
 | Seed | 3256 |
 | Time | 172 s per epoch, 37.1 h for 776 epochs |
 | Cost | ~$6.42 (44 h × $0.146/hr instance uptime) |
@@ -51,6 +51,8 @@ python3 scripts/make_progress_gif.py --tiles 4 --out landscape_progress.gif \
 | `progress.png` | the top row of six samples at epochs 25, 100, 200, 400, 600 and 775 |
 | `log-summary.txt` | output of `scripts/log-summary.sh` on the log, one line per 25 epochs |
 | `landscape_train_776.log.gz` | the training log |
+| `hf_landscape_export.log` | output of the exporter when the landscape set was made |
+| `first_attempt_stale_cache.log` | a first start that failed within seconds, because the loader still held the file list of an earlier 3,585-image scrape at the same path |
 | `SHA256SUMS` | checksums of the four network files in the release |
 
 ## Checking a download
