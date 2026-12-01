@@ -6,7 +6,7 @@ The networks in the [landscape-775 release](https://github.com/tylercope/art-DCG
 |---|---|
 | Finished | 2026-12-01 15:07 UTC |
 | Host | Vast.ai, 1 × Tesla V100, 14 cores, 40 GB disk |
-| Image | `tylercope/art-dcgan-torch7:cuda9-20261129` (`sha256:fae23780d228cee5a2ef4b46becad3b8b9540ffbc43d4539585a41a069bb9edf`) |
+| Image | An earlier build of `tylercope/art-dcgan-torch7:cuda9`, pulled when the instance was created on 2026-11-29. It has the same Torch install as `cuda9-20261129` (the md5 over `/opt/torch/install` is `91f3ab6cbfda72e4281fe98e8ec0dcb2` in both) and the same art-DCGAN commit, but not the dataset exporter. Its digest was not recorded. |
 | Code | [`tylercope/art-DCGAN`](https://github.com/tylercope/art-DCGAN) at `37087f0` for training and `a8b7971` for the sample grids; `main.lua` is the same in both |
 | Data | `landscape` class of `huggan/wikiart` at `d559852`, 13,358 JPEGs |
 | Seed | 3256 |

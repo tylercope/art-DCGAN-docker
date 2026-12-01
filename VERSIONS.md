@@ -36,7 +36,7 @@ Pinned inputs for `tylercope/art-dcgan-torch7:cuda9`.
 
 | Tag | Digest | art-DCGAN commit | Notes |
 |-----|--------|------------------|-------|
-| `cuda9-20261129` | `sha256:fae23780d228cee5a2ef4b46becad3b8b9540ffbc43d4539585a41a069bb9edf` | `37087f0` | Used for the run in [`results/landscape-775`](results/landscape-775/) |
+| `cuda9-20261129` | `sha256:fae23780d228cee5a2ef4b46becad3b8b9540ffbc43d4539585a41a069bb9edf` | `37087f0` | First build with the dataset exporter. The run in [`results/landscape-775`](results/landscape-775/) used an earlier build with the same Torch install and art-DCGAN commit |
 | `cuda9-20261130` | `sha256:09232c10666db970673794e03056d904306349bd7bc1f1a6a68b085275c8a91f` | `a8b7971` | Current `cuda9` |
 
 ## Dataset export (baked into image)
