@@ -298,6 +298,15 @@ python3 scripts/make_progress_figure.py --out work/out/progress.png \
   $(for e in 97 194 291 388 485 582 679 776; do echo $e:work/out/landscape_${e}_gen.png; done)
 ```
 
+For an animation, `scripts/make_progress_gif.py` takes the same `LABEL:PATH` arguments and writes one labelled frame per grid:
+
+```bash
+python3 scripts/make_progress_gif.py --tiles 4 --out work/out/progress.gif \
+  $(for e in 97 194 291 388 485 582 679 776; do echo $e:work/out/landscape_${e}_gen.png; done)
+```
+
+`--tiles 4` keeps the top-left 16 samples of each grid. With all 36 the file is about twice the size.
+
 ---
 
 ## 6. Stop spending
@@ -325,6 +334,7 @@ Copy `/workspace/checkpoints`, `/workspace/out` and `/workspace/logs` off the bo
 | `scripts/log-summary.sh` | Seed, stall count and loss means from a training log (`/opt/bin/log-summary.sh`) |
 | `scripts/keepempty.sh` | Retain newest N checkpoint pairs (`/opt/art-DCGAN/keepempty.sh`) |
 | `scripts/make_progress_figure.py` | Stack the first row of several sample grids into one figure (run locally) |
+| `scripts/make_progress_gif.py` | Animate sample grids from successive checkpoints as a GIF (run locally) |
 | `/opt/art-DCGAN` in the image | Training / generate code (do not put under `/workspace`) |
 | `/opt/miniconda` in the image | Miniconda + `wikiart` env for dataset export only |
 | `/workspace` on the GPU host | Data, checkpoints, logs, outputs |
