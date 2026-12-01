@@ -25,6 +25,31 @@ Two runs of this recipe will not match each other image for image either: `main.
 
 ---
 
+## Results
+
+![The same 16 latent points rendered by the generator saved at each checkpoint, epochs 25 to 775](results/landscape-775/landscape_progress.gif)
+
+Each frame shows the same 16 latent points (`seed=1`, not hand-picked) rendered by the generator saved at that epoch. This run trained for 776 epochs but saved every 25, so its last checkpoint is epoch 775. The recipe below saves every 97 so that epoch 776 is written.
+
+- All 36 samples at epoch 775: [`grid_775.png`](results/landscape-775/grid_775.png)
+- The progression as a still image: [`progress.png`](results/landscape-775/progress.png)
+- Run record, training log and checksums: [`results/landscape-775`](results/landscape-775/)
+- Trained generator and discriminator, GPU and CPU versions: [landscape-775 release](https://github.com/tylercope/art-DCGAN/releases/tag/landscape-775) on the fork
+
+Barrat’s samples from 2017 are in [his README](https://github.com/robbiebarrat/art-DCGAN#landscape-gan).
+
+To try the trained generator without a GPU, download the CPU version and run it in the image:
+
+```bash
+curl -LO https://github.com/tylercope/art-DCGAN/releases/download/landscape-775/landscape_775_net_G_cpu.t7
+docker run --rm --platform linux/amd64 -v "$PWD:/w" tylercope/art-dcgan-torch7:cuda9 \
+  bash -c 'gpu=0 display=0 batchSize=36 net=/w/landscape_775_net_G_cpu.t7 name=/w/landscapes th generate.lua'
+```
+
+That writes `landscapes.png` with 36 new samples. With `seed=1` added it reproduces `grid_775.png`.
+
+---
+
 ## What you need
 
 - Docker (linux/amd64 image; Apple Silicon works with Rosetta amd64 emulation)
@@ -217,7 +242,7 @@ Checkpoints are large: about 590 MB for the generator and 35 MB for the discrimi
 while true; do KEEP=3 MILESTONES="100 200 400" bash /opt/art-DCGAN/keepempty.sh; sleep 300; done
 ```
 
-Rough time on a V100 with ~13k landscape images: ~170 s/epoch (~0.8 s/batch × 208 batches) → on the order of **~36 hours** for `niter=776` (plus checkpoint I/O).
+Rough time on a V100 with ~13k landscape images: ~170 s/epoch (~0.8 s/batch × 208 batches) → on the order of **~36 hours** for `niter=776` (plus checkpoint I/O). Measured figures for one run are in [`results/landscape-775`](results/landscape-775/).
 
 ### Check the run is alive
 

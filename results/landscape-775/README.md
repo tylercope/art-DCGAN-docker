@@ -1,0 +1,58 @@
+# Landscape run, November 2026
+
+The networks in the [landscape-775 release](https://github.com/tylercope/art-DCGAN/releases/tag/landscape-775) come from this run. It trained for 776 epochs and saved every 25. `saveIter=25` does not divide 776 and `main.lua` has no final save, so the network after epoch 776 was never written. The last checkpoint, and everything published here, is epoch 775.
+
+| | |
+|---|---|
+| Finished | 2026-12-01 15:07 UTC |
+| Host | Vast.ai, 1 × Tesla V100, 14 cores, 40 GB disk |
+| Image | `tylercope/art-dcgan-torch7:cuda9-20261129` (`sha256:fae23780d228cee5a2ef4b46becad3b8b9540ffbc43d4539585a41a069bb9edf`) |
+| Code | [`tylercope/art-DCGAN`](https://github.com/tylercope/art-DCGAN) at `37087f0` for training and `a8b7971` for the sample grids; `main.lua` is the same in both |
+| Data | `landscape` class of `huggan/wikiart` at `d559852`, 13,358 JPEGs |
+| Seed | 3256 |
+| Time | 172 s per epoch, 37.1 h for 776 epochs |
+| Cost | ~$6.42 (44 h × $0.146/hr instance uptime) |
+| Stalled updates | 0 of 162,184 |
+| Checkpoint size | generator 590 MB, discriminator 35 MB |
+
+## Training
+
+```bash
+DATA_ROOT=/workspace/data/landscape dataset=folder gpu=1 display=0 \
+  ndf=40 ngf=160 batchSize=64 noise=normal nz=100 fineSize=128 \
+  niter=776 saveIter=25 nThreads=4 name=landscape \
+  th main.lua 2>&1 | tee /workspace/logs/landscape_train_776.log
+```
+
+## Sample grids
+
+```bash
+for e in $(seq 25 25 775); do
+  gpu=1 display=0 batchSize=36 noisetype=normal nz=100 seed=1 \
+    net=/workspace/checkpoints/landscape_${e}_net_G.t7 \
+    name=/workspace/out/progress/landscape_$(printf %03d $e) \
+    th generate.lua
+done
+```
+
+`seed=1` fixes the noise, so every grid renders the same 36 latent points. The animation uses the top-left 16 of each grid:
+
+```bash
+python3 scripts/make_progress_gif.py --tiles 4 --out landscape_progress.gif \
+  $(for e in $(seq 25 25 775); do printf '%s:grids/landscape_%03d.png ' $e $e; done)
+```
+
+## Files
+
+| File | What |
+|---|---|
+| `landscape_progress.gif` | the top-left 16 samples of each grid, one frame per checkpoint, epochs 25 to 775 |
+| `grid_775.png` | all 36 samples at epoch 775 |
+| `progress.png` | the top row of six samples at epochs 25, 100, 200, 400, 600 and 775 |
+| `log-summary.txt` | output of `scripts/log-summary.sh` on the log, one line per 25 epochs |
+| `landscape_train_776.log.gz` | the training log |
+| `SHA256SUMS` | checksums of the four network files in the release |
+
+## Checking a download
+
+Run `sha256sum -c SHA256SUMS` (`shasum -a 256 -c SHA256SUMS` on macOS) in the folder that holds the downloaded files. With the generator and the fork at `a8b7971` or later, `display=0 batchSize=36 seed=1 net=landscape_775_net_G.t7 th generate.lua` reproduces `grid_775.png`.
