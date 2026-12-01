@@ -360,6 +360,8 @@ Copy `/workspace/checkpoints`, `/workspace/out` and `/workspace/logs` off the bo
 | `scripts/keepempty.sh` | Retain newest N checkpoint pairs (`/opt/art-DCGAN/keepempty.sh`) |
 | `scripts/make_progress_figure.py` | Stack the first row of several sample grids into one figure (run locally) |
 | `scripts/make_progress_gif.py` | Animate sample grids from successive checkpoints as a GIF (run locally) |
+| `scripts/make_shift_figure.py` | Put sample grids side by side with arrows, before and after further training (run locally) |
+| `scripts/measure_grids.py` | Change, saturation and fine detail of sample grids against a reference grid (run locally) |
 | `/opt/art-DCGAN` in the image | Training / generate code (do not put under `/workspace`) |
 | `/opt/miniconda` in the image | Miniconda + `wikiart` env for dataset export only |
 | `/workspace` on the GPU host | Data, checkpoints, logs, outputs |
