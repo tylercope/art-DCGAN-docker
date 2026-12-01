@@ -281,6 +281,24 @@ DATA_ROOT=/workspace/data/landscape dataset=folder gpu=1 display=0 \
 
 `landscape_r2_97` is then epoch 485 of the whole run and `landscape_r2_388` is epoch 776. `ndf` and `ngf` have no effect when checkpoints are loaded.
 
+### Shift to another genre
+
+Barrat’s README resumes a landscape network on abstract art for a short time to get abstract landscapes. To repeat that, export the second genre under its own `DATA_ROOT`, so that the loader builds a new file list, and resume from a finished pair. `ntrain` sets how many images count as one epoch, so a quarter of the set with `saveIter=1` saves a pair every quarter pass:
+
+```bash
+/opt/bin/export-genre.sh --genre abstract_painting --output-dir /workspace/data/abstract
+N=$(ls /workspace/data/abstract/images | wc -l)
+
+DATA_ROOT=/workspace/data/abstract dataset=folder gpu=1 display=0 \
+  batchSize=64 noise=normal nz=100 fineSize=128 \
+  netG=/workspace/checkpoints/landscape_776_net_G.t7 \
+  netD=/workspace/checkpoints/landscape_776_net_D.t7 \
+  ntrain=$((N / 4)) niter=20 saveIter=1 nThreads=4 name=abstract_dose \
+  th main.lua 2>&1 | tee /workspace/logs/abstract_dose.log
+```
+
+That writes 20 pairs, about 12.5 GB. Check the disk first: a full disk ends the run with a truncated file. Render each pair with the same `seed`, as in “Grids across training”, to watch the same samples change. The same command on the first genre’s `DATA_ROOT` is the control. One such run is in [`results/abstract-shift`](results/abstract-shift/).
+
 ### Loader threads
 
 Each loader thread builds a whole batch by itself, and `nThreads=4` is the script’s default. Every log line reports the time for the update (`Time`) and the part of it spent waiting for data (`DataTime`). If the two are close, the run is waiting on JPEG decoding, not the GPU, and more threads should shorten it: set `nThreads` to the number of cores (`nproc`).
