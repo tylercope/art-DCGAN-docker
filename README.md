@@ -48,6 +48,14 @@ docker run --rm --platform linux/amd64 -v "$PWD:/w" tylercope/art-dcgan-torch7:c
 
 That writes `landscapes.png` with 36 new samples. With `seed=1` added it reproduces `grid_775.png`.
 
+### Abstract shift
+
+![The same 16 latent points after 0 to 400 updates on abstract paintings](results/abstract-shift/abstract_shift.gif)
+
+Barrat’s README resumes the landscape network on abstract art for half an epoch and shows the same samples before and after. Here the epoch-775 pair is resumed on the 4,968 `abstract_painting` images of huggan/wikiart, in one run saved every 20 updates. Half an epoch of that set is about 40 updates, and at 40 the change is slight. The flat, saturated look arrives after about 200. A control of 400 more updates on landscapes keeps its look.
+
+The record, the control, a still strip and the numbers are in [`results/abstract-shift`](results/abstract-shift/). Generators at seven of the steps are in the [landscape-775-abstract release](https://github.com/tylercope/art-DCGAN/releases/tag/landscape-775-abstract) on the fork.
+
 ---
 
 ## What you need

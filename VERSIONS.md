@@ -52,6 +52,8 @@ Pinned inputs for `tylercope/art-dcgan-torch7:cuda9`.
 | Dataset revision | `d559852d2b232e0fcf195e775866964f0564f2b5` (2023-03-22) |
 | `landscape` class | 13 358 images |
 | `landscape` corpus sha256 | `5fc7a93d4071f56951fa2a697bf7d42f17ff8658a5d6852cb47d1051fd6aeb55` (the files behind `results/landscape-775`) |
+| `abstract_painting` class | 4 968 images |
+| `abstract_painting` corpus sha256 | `6a569ef41906eb4c74dc7220f7ed0f376c19a9994881fc7b1e8791838ad8db46` (the files behind `results/abstract-shift`) |
 
 ### Pip pins (`scripts/requirements-data.txt`, `--only-binary=:all:`)
 

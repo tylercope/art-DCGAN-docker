@@ -1,0 +1,478 @@
+{
+  gpu : 1
+  nThreads : 4
+  niter : 20
+  nz : 100
+  netG : "/workspace/checkpoints/landscape_775_net_G.t7"
+  lr : 0.0002
+  dataset : "folder"
+  fineSize : 128
+  saveIter : 1
+  netD : "/workspace/checkpoints/landscape_775_net_D.t7"
+  ngf : 160
+  noise : "normal"
+  batchSize : 64
+  display_id : 10
+  ndf : 40
+  beta1 : 0.5
+  loadSize : 129
+  name : "abstract_dose"
+  display : 0
+  ntrain : 1242
+}
+Random Seed: 5260	
+Starting donkey with id: 3 seed: 5263
+table: 0x7fd4a0000bb0
+Starting donkey with id: 4 seed: 5264
+table: 0x7fd494000bb0
+Starting donkey with id: 2 seed: 5262
+table: 0x7fd49c000bb0
+Starting donkey with id: 1 seed: 5261
+table: 0x7fd4a4000bb0
+Loading train metadata from cache
+Loading train metadata from cache
+Loading train metadata from cache
+Loading train metadata from cache
+Dataset: folder	 Size: 	4968	
+Initializing generator network from /workspace/checkpoints/landscape_775_net_G.t7	
+Initializing discriminator network from /workspace/checkpoints/landscape_775_net_D.t7	
+Epoch: [1][       0 /       19]	 Time: 1.939  DataTime: 0.001    Err_G: 6.0929  Err_D: 2.0174	
+Epoch: [1][       1 /       19]	 Time: 0.099  DataTime: 0.001    Err_G: 4.3677  Err_D: 0.2848	
+Epoch: [1][       2 /       19]	 Time: 0.163  DataTime: 0.001    Err_G: 0.8887  Err_D: 1.4398	
+Epoch: [1][       3 /       19]	 Time: 0.165  DataTime: 0.001    Err_G: 4.2945  Err_D: 2.6701	
+Epoch: [1][       4 /       19]	 Time: 0.163  DataTime: 0.081    Err_G: 4.6878  Err_D: 0.0698	
+Epoch: [1][       5 /       19]	 Time: 2.303  DataTime: 2.220    Err_G: 3.6373  Err_D: 0.2838	
+Epoch: [1][       6 /       19]	 Time: 0.166  DataTime: 0.016    Err_G: 4.0776  Err_D: 0.0991	
+Epoch: [1][       7 /       19]	 Time: 0.169  DataTime: 0.001    Err_G: 2.8626  Err_D: 0.2426	
+Epoch: [1][       8 /       19]	 Time: 0.243  DataTime: 0.161    Err_G: 2.9432  Err_D: 0.3856	
+Epoch: [1][       9 /       19]	 Time: 2.210  DataTime: 2.127    Err_G: 6.8821  Err_D: 0.1125	
+Epoch: [1][      10 /       19]	 Time: 0.206  DataTime: 0.122    Err_G: 4.9915  Err_D: 0.0621	
+Epoch: [1][      11 /       19]	 Time: 0.243  DataTime: 0.161    Err_G: 2.5897  Err_D: 0.3430	
+Epoch: [1][      12 /       19]	 Time: 0.463  DataTime: 0.381    Err_G: 4.6927  Err_D: 0.1058	
+Epoch: [1][      13 /       19]	 Time: 1.944  DataTime: 1.862    Err_G: 4.6101  Err_D: 0.0739	
+Epoch: [1][      14 /       19]	 Time: 0.167  DataTime: 0.001    Err_G: 6.6188  Err_D: 0.0454	
+Epoch: [1][      15 /       19]	 Time: 0.448  DataTime: 0.364    Err_G: 6.2544  Err_D: 0.0869	
+Epoch: [1][      16 /       19]	 Time: 0.164  DataTime: 0.001    Err_G: 5.8933  Err_D: 0.0212	
+Epoch: [1][      17 /       19]	 Time: 2.366  DataTime: 2.281    Err_G: 6.3846  Err_D: 0.0912	
+Epoch: [1][      18 /       19]	 Time: 0.285  DataTime: 0.202    Err_G: 5.1611  Err_D: 0.0406	
+Epoch: [1][      19 /       19]	 Time: 0.168  DataTime: 0.001    Err_G: 7.2781  Err_D: 0.1117	
+Saved checkpoint: 1	
+End of epoch 1 / 20 	 Time Taken: 17.888	
+Epoch: [2][       0 /       19]	 Time: 0.303  DataTime: 0.134    Err_G: 5.0183  Err_D: 0.1072	
+Epoch: [2][       1 /       19]	 Time: 0.090  DataTime: 0.001    Err_G: 5.6195  Err_D: 0.0535	
+Epoch: [2][       2 /       19]	 Time: 0.166  DataTime: 0.000    Err_G: 5.1526  Err_D: 0.0321	
+Epoch: [2][       3 /       19]	 Time: 0.166  DataTime: 0.001    Err_G: 3.3793  Err_D: 0.1920	
+Epoch: [2][       4 /       19]	 Time: 2.453  DataTime: 2.371    Err_G: 4.1697  Err_D: 0.1985	
+Epoch: [2][       5 /       19]	 Time: 0.162  DataTime: 0.001    Err_G: 4.9992  Err_D: 0.1657	
+Epoch: [2][       6 /       19]	 Time: 0.165  DataTime: 0.015    Err_G: 6.8416  Err_D: 0.0210	
+Epoch: [2][       7 /       19]	 Time: 0.269  DataTime: 0.184    Err_G: 7.0913  Err_D: 0.1740	
+Epoch: [2][       8 /       19]	 Time: 1.790  DataTime: 1.708    Err_G: 5.5191  Err_D: 0.1329	
+Epoch: [2][       9 /       19]	 Time: 0.370  DataTime: 0.284    Err_G: 5.3953  Err_D: 0.1499	
+Epoch: [2][      10 /       19]	 Time: 0.348  DataTime: 0.264    Err_G: 2.9654  Err_D: 0.3109	
+Epoch: [2][      11 /       19]	 Time: 0.809  DataTime: 0.727    Err_G: 3.6613  Err_D: 0.1348	
+Epoch: [2][      12 /       19]	 Time: 1.196  DataTime: 1.115    Err_G: 5.8782  Err_D: 0.0117	
+Epoch: [2][      13 /       19]	 Time: 0.543  DataTime: 0.460    Err_G: 6.7656  Err_D: 0.0546	
+Epoch: [2][      14 /       19]	 Time: 0.307  DataTime: 0.224    Err_G: 6.8487  Err_D: 0.0765	
+Epoch: [2][      15 /       19]	 Time: 1.190  DataTime: 1.107    Err_G: 6.0707  Err_D: 0.0391	
+Epoch: [2][      16 /       19]	 Time: 0.862  DataTime: 0.758    Err_G: 5.4129  Err_D: 0.0575	
+Epoch: [2][      17 /       19]	 Time: 0.513  DataTime: 0.429    Err_G: 3.2940  Err_D: 0.2278	
+Epoch: [2][      18 /       19]	 Time: 0.166  DataTime: 0.064    Err_G: 3.2089  Err_D: 0.9224	
+Epoch: [2][      19 /       19]	 Time: 1.428  DataTime: 1.340    Err_G: 7.3941  Err_D: 0.0069	
+Saved checkpoint: 2	
+End of epoch 2 / 20 	 Time Taken: 16.945	
+Epoch: [3][       0 /       19]	 Time: 0.162  DataTime: 0.005    Err_G: 7.6853  Err_D: 0.0154	
+Epoch: [3][       1 /       19]	 Time: 0.100  DataTime: 0.001    Err_G: 4.7959  Err_D: 0.0477	
+Epoch: [3][       2 /       19]	 Time: 0.164  DataTime: 0.001    Err_G: 5.2711  Err_D: 0.1280	
+Epoch: [3][       3 /       19]	 Time: 0.164  DataTime: 0.001    Err_G: 4.4984  Err_D: 0.0380	
+Epoch: [3][       4 /       19]	 Time: 1.993  DataTime: 1.911    Err_G: 7.1996  Err_D: 0.0543	
+Epoch: [3][       5 /       19]	 Time: 0.166  DataTime: 0.024    Err_G: 6.7645  Err_D: 0.0105	
+Epoch: [3][       6 /       19]	 Time: 0.167  DataTime: 0.001    Err_G: 6.2164  Err_D: 0.0320	
+Epoch: [3][       7 /       19]	 Time: 0.610  DataTime: 0.529    Err_G: 6.0118  Err_D: 0.4361	
+Epoch: [3][       8 /       19]	 Time: 1.735  DataTime: 1.654    Err_G: 3.6155  Err_D: 0.1279	
+Epoch: [3][       9 /       19]	 Time: 0.164  DataTime: 0.001    Err_G: 5.1352  Err_D: 0.1202	
+Epoch: [3][      10 /       19]	 Time: 0.167  DataTime: 0.001    Err_G: 2.9640  Err_D: 0.3363	
+Epoch: [3][      11 /       19]	 Time: 1.252  DataTime: 1.169    Err_G: 7.3844  Err_D: 0.0268	
+Epoch: [3][      12 /       19]	 Time: 0.955  DataTime: 0.873    Err_G: 5.7149  Err_D: 0.6031	
+Epoch: [3][      13 /       19]	 Time: 0.166  DataTime: 0.068    Err_G: 8.6642  Err_D: 0.0617	
+Epoch: [3][      14 /       19]	 Time: 0.407  DataTime: 0.325    Err_G: 7.2219  Err_D: 0.0273	
+Epoch: [3][      15 /       19]	 Time: 1.704  DataTime: 1.620    Err_G: 3.3536  Err_D: 0.1303	
+Epoch: [3][      16 /       19]	 Time: 1.033  DataTime: 0.948    Err_G: 5.5398  Err_D: 0.0159	
+Epoch: [3][      17 /       19]	 Time: 0.172  DataTime: 0.044    Err_G: 5.3389  Err_D: 0.0917	
+Epoch: [3][      18 /       19]	 Time: 0.377  DataTime: 0.294    Err_G: 6.6589  Err_D: 0.0170	
+Epoch: [3][      19 /       19]	 Time: 1.187  DataTime: 1.104    Err_G: 7.0895  Err_D: 0.0631	
+Saved checkpoint: 3	
+End of epoch 3 / 20 	 Time Taken: 17.566	
+Epoch: [4][       0 /       19]	 Time: 0.173  DataTime: 0.015    Err_G: 7.0988  Err_D: 0.0083	
+Epoch: [4][       1 /       19]	 Time: 0.093  DataTime: 0.000    Err_G: 4.8459  Err_D: 0.1726	
+Epoch: [4][       2 /       19]	 Time: 0.168  DataTime: 0.000    Err_G: 6.4734  Err_D: 0.5608	
+Epoch: [4][       3 /       19]	 Time: 0.172  DataTime: 0.000    Err_G: 2.9163  Err_D: 0.2395	
+Epoch: [4][       4 /       19]	 Time: 2.428  DataTime: 2.344    Err_G: 4.0382  Err_D: 0.0683	
+Epoch: [4][       5 /       19]	 Time: 0.164  DataTime: 0.001    Err_G: 4.1161  Err_D: 0.1511	
+Epoch: [4][       6 /       19]	 Time: 0.167  DataTime: 0.080    Err_G: 5.9097  Err_D: 0.0751	
+Epoch: [4][       7 /       19]	 Time: 0.212  DataTime: 0.129    Err_G: 7.7877  Err_D: 0.0025	
+Epoch: [4][       8 /       19]	 Time: 2.128  DataTime: 2.045    Err_G: 4.7070  Err_D: 0.0834	
+Epoch: [4][       9 /       19]	 Time: 0.164  DataTime: 0.001    Err_G: 6.4700  Err_D: 0.0958	
+Epoch: [4][      10 /       19]	 Time: 0.167  DataTime: 0.001    Err_G: 6.4420  Err_D: 0.0327	
+Epoch: [4][      11 /       19]	 Time: 0.262  DataTime: 0.179    Err_G: 7.2938  Err_D: 0.0536	
+Epoch: [4][      12 /       19]	 Time: 2.122  DataTime: 2.039    Err_G: 6.2256  Err_D: 0.0216	
+Epoch: [4][      13 /       19]	 Time: 0.251  DataTime: 0.169    Err_G: 6.2904  Err_D: 0.0083	
+Epoch: [4][      14 /       19]	 Time: 0.166  DataTime: 0.001    Err_G: 4.1577  Err_D: 0.1345	
+Epoch: [4][      15 /       19]	 Time: 0.417  DataTime: 0.332    Err_G: 4.4792  Err_D: 0.0630	
+Epoch: [4][      16 /       19]	 Time: 2.069  DataTime: 1.983    Err_G: 7.5512  Err_D: 0.0257	
+Epoch: [4][      17 /       19]	 Time: 0.270  DataTime: 0.172    Err_G: 7.5872  Err_D: 0.0576	
+Epoch: [4][      18 /       19]	 Time: 0.572  DataTime: 0.487    Err_G: 5.1399  Err_D: 0.1208	
+Epoch: [4][      19 /       19]	 Time: 0.179  DataTime: 0.092    Err_G: 7.0080  Err_D: 0.0413	
+Saved checkpoint: 4	
+End of epoch 4 / 20 	 Time Taken: 16.998	
+Epoch: [5][       0 /       19]	 Time: 0.175  DataTime: 0.007    Err_G: 3.8363  Err_D: 0.1182	
+Epoch: [5][       1 /       19]	 Time: 0.091  DataTime: 0.000    Err_G: 5.0686  Err_D: 0.1507	
+Epoch: [5][       2 /       19]	 Time: 0.167  DataTime: 0.000    Err_G: 6.5314  Err_D: 0.1421	
+Epoch: [5][       3 /       19]	 Time: 0.166  DataTime: 0.001    Err_G: 7.9273  Err_D: 0.0070	
+Epoch: [5][       4 /       19]	 Time: 2.346  DataTime: 2.262    Err_G: 5.0103  Err_D: 0.1268	
+Epoch: [5][       5 /       19]	 Time: 0.165  DataTime: 0.028    Err_G: 3.7714  Err_D: 0.0631	
+Epoch: [5][       6 /       19]	 Time: 0.165  DataTime: 0.001    Err_G: 4.8364  Err_D: 0.1471	
+Epoch: [5][       7 /       19]	 Time: 0.166  DataTime: 0.001    Err_G: 4.0041  Err_D: 0.0797	
+Epoch: [5][       8 /       19]	 Time: 2.302  DataTime: 2.219    Err_G: 5.2674  Err_D: 0.1580	
+Epoch: [5][       9 /       19]	 Time: 0.166  DataTime: 0.001    Err_G: 5.4520  Err_D: 0.3338	
+Epoch: [5][      10 /       19]	 Time: 0.169  DataTime: 0.041    Err_G: 6.2727  Err_D: 0.0879	
+Epoch: [5][      11 /       19]	 Time: 0.351  DataTime: 0.268    Err_G: 5.3657  Err_D: 0.0612	
+Epoch: [5][      12 /       19]	 Time: 2.034  DataTime: 1.951    Err_G: 4.6783  Err_D: 0.1050	
+Epoch: [5][      13 /       19]	 Time: 0.165  DataTime: 0.012    Err_G: 5.4402  Err_D: 0.0424	
+Epoch: [5][      14 /       19]	 Time: 0.277  DataTime: 0.193    Err_G: 4.9784  Err_D: 0.0300	
+Epoch: [5][      15 /       19]	 Time: 0.385  DataTime: 0.301    Err_G: 4.7690  Err_D: 0.0938	
+Epoch: [5][      16 /       19]	 Time: 1.997  DataTime: 1.913    Err_G: 5.8010  Err_D: 0.0449	
+Epoch: [5][      17 /       19]	 Time: 0.176  DataTime: 0.005    Err_G: 4.8978  Err_D: 0.0802	
+Epoch: [5][      18 /       19]	 Time: 0.212  DataTime: 0.126    Err_G: 3.9806  Err_D: 0.1663	
+Epoch: [5][      19 /       19]	 Time: 0.194  DataTime: 0.105    Err_G: 5.2559  Err_D: 0.1280	
+Saved checkpoint: 5	
+End of epoch 5 / 20 	 Time Taken: 16.568	
+Epoch: [6][       0 /       19]	 Time: 0.166  DataTime: 0.007    Err_G: 6.6613  Err_D: 0.0746	
+Epoch: [6][       1 /       19]	 Time: 0.091  DataTime: 0.000    Err_G: 2.7677  Err_D: 0.3977	
+Epoch: [6][       2 /       19]	 Time: 0.169  DataTime: 0.000    Err_G: 7.4556  Err_D: 0.0402	
+Epoch: [6][       3 /       19]	 Time: 0.172  DataTime: 0.001    Err_G: 8.4613  Err_D: 0.0284	
+Epoch: [6][       4 /       19]	 Time: 2.406  DataTime: 2.323    Err_G: 9.7208  Err_D: 0.0515	
+Epoch: [6][       5 /       19]	 Time: 0.184  DataTime: 0.100    Err_G: 8.8375  Err_D: 0.2515	
+Epoch: [6][       6 /       19]	 Time: 0.290  DataTime: 0.207    Err_G: 7.3376  Err_D: 0.0078	
+Epoch: [6][       7 /       19]	 Time: 0.191  DataTime: 0.107    Err_G: 3.9605  Err_D: 0.0902	
+Epoch: [6][       8 /       19]	 Time: 2.137  DataTime: 2.054    Err_G: 6.2985  Err_D: 0.0185	
+Epoch: [6][       9 /       19]	 Time: 0.190  DataTime: 0.106    Err_G: 8.0012  Err_D: 0.0045	
+Epoch: [6][      10 /       19]	 Time: 0.221  DataTime: 0.137    Err_G: 7.3138  Err_D: 0.1045	
+Epoch: [6][      11 /       19]	 Time: 0.538  DataTime: 0.455    Err_G: 6.5310  Err_D: 0.0081	
+Epoch: [6][      12 /       19]	 Time: 1.821  DataTime: 1.736    Err_G: 7.9494  Err_D: 0.0044	
+Epoch: [6][      13 /       19]	 Time: 0.166  DataTime: 0.051    Err_G: 6.8713  Err_D: 0.0120	
+Epoch: [6][      14 /       19]	 Time: 0.221  DataTime: 0.136    Err_G: 6.8460  Err_D: 0.0607	
+Epoch: [6][      15 /       19]	 Time: 0.840  DataTime: 0.756    Err_G: 5.6460  Err_D: 0.1651	
+Epoch: [6][      16 /       19]	 Time: 1.586  DataTime: 1.500    Err_G: 4.5665  Err_D: 0.1048	
+Epoch: [6][      17 /       19]	 Time: 0.358  DataTime: 0.264    Err_G: 4.1464  Err_D: 0.0664	
+Epoch: [6][      18 /       19]	 Time: 0.163  DataTime: 0.040    Err_G: 6.9255  Err_D: 0.0539	
+Epoch: [6][      19 /       19]	 Time: 1.061  DataTime: 0.978    Err_G: 6.8608  Err_D: 0.0053	
+Saved checkpoint: 6	
+End of epoch 6 / 20 	 Time Taken: 17.609	
+Epoch: [7][       0 /       19]	 Time: 0.163  DataTime: 0.007    Err_G: 7.8399  Err_D: 0.0048	
+Epoch: [7][       1 /       19]	 Time: 0.091  DataTime: 0.000    Err_G: 4.8041  Err_D: 0.0618	
+Epoch: [7][       2 /       19]	 Time: 0.164  DataTime: 0.001    Err_G: 2.6272  Err_D: 0.2464	
+Epoch: [7][       3 /       19]	 Time: 0.164  DataTime: 0.001    Err_G: 12.0739  Err_D: 0.0015	
+Epoch: [7][       4 /       19]	 Time: 1.922  DataTime: 1.839    Err_G: 12.7703  Err_D: 4.1497	
+Epoch: [7][       5 /       19]	 Time: 0.389  DataTime: 0.307    Err_G: 3.9110  Err_D: 0.1419	
+Epoch: [7][       6 /       19]	 Time: 0.166  DataTime: 0.001    Err_G: 0.5949  Err_D: 1.9852	
+Epoch: [7][       7 /       19]	 Time: 0.615  DataTime: 0.532    Err_G: 8.0330  Err_D: 0.0025	
+Epoch: [7][       8 /       19]	 Time: 1.408  DataTime: 1.323    Err_G: 15.9387  Err_D: 0.0353	
+Epoch: [7][       9 /       19]	 Time: 0.519  DataTime: 0.432    Err_G: 14.7065  Err_D: 0.2451	
+Epoch: [7][      10 /       19]	 Time: 0.218  DataTime: 0.136    Err_G: 12.0733  Err_D: 0.0526	
+Epoch: [7][      11 /       19]	 Time: 0.723  DataTime: 0.640    Err_G: 10.8278  Err_D: 0.0154	
+Epoch: [7][      12 /       19]	 Time: 1.302  DataTime: 1.219    Err_G: 10.4535  Err_D: 0.0006	
+Epoch: [7][      13 /       19]	 Time: 0.324  DataTime: 0.241    Err_G: 7.2736  Err_D: 0.0457	
+Epoch: [7][      14 /       19]	 Time: 0.588  DataTime: 0.505    Err_G: 5.0844  Err_D: 0.0518	
+Epoch: [7][      15 /       19]	 Time: 0.804  DataTime: 0.719    Err_G: 8.3976  Err_D: 0.0645	
+Epoch: [7][      16 /       19]	 Time: 1.366  DataTime: 1.281    Err_G: 9.7730  Err_D: 0.0125	
+Epoch: [7][      17 /       19]	 Time: 0.221  DataTime: 0.128    Err_G: 6.5833  Err_D: 0.0763	
+Epoch: [7][      18 /       19]	 Time: 1.181  DataTime: 1.096    Err_G: 4.9858  Err_D: 0.0395	
+Epoch: [7][      19 /       19]	 Time: 0.164  DataTime: 0.001    Err_G: 7.7786  Err_D: 0.0063	
+Saved checkpoint: 7	
+End of epoch 7 / 20 	 Time Taken: 17.085	
+Epoch: [8][       0 /       19]	 Time: 0.172  DataTime: 0.007    Err_G: 5.9780  Err_D: 0.0159	
+Epoch: [8][       1 /       19]	 Time: 0.090  DataTime: 0.000    Err_G: 3.6427  Err_D: 0.3018	
+Epoch: [8][       2 /       19]	 Time: 0.163  DataTime: 0.000    Err_G: 5.4387  Err_D: 0.0793	
+Epoch: [8][       3 /       19]	 Time: 0.165  DataTime: 0.000    Err_G: 10.2976  Err_D: 0.0125	
+Epoch: [8][       4 /       19]	 Time: 2.461  DataTime: 2.377    Err_G: 8.5090  Err_D: 0.3820	
+Epoch: [8][       5 /       19]	 Time: 0.165  DataTime: 0.001    Err_G: 6.6514  Err_D: 0.0429	
+Epoch: [8][       6 /       19]	 Time: 0.166  DataTime: 0.001    Err_G: 4.1454  Err_D: 0.0696	
+Epoch: [8][       7 /       19]	 Time: 0.343  DataTime: 0.260    Err_G: 6.4044  Err_D: 0.0715	
+Epoch: [8][       8 /       19]	 Time: 2.317  DataTime: 2.235    Err_G: 6.0530  Err_D: 0.0151	
+Epoch: [8][       9 /       19]	 Time: 0.166  DataTime: 0.001    Err_G: 6.8046  Err_D: 0.0217	
+Epoch: [8][      10 /       19]	 Time: 0.169  DataTime: 0.001    Err_G: 4.1838  Err_D: 0.0654	
+Epoch: [8][      11 /       19]	 Time: 0.298  DataTime: 0.215    Err_G: 7.4427  Err_D: 0.0089	
+Epoch: [8][      12 /       19]	 Time: 2.194  DataTime: 2.113    Err_G: 7.5449  Err_D: 0.0095	
+Epoch: [8][      13 /       19]	 Time: 0.297  DataTime: 0.214    Err_G: 6.4959  Err_D: 0.1675	
+Epoch: [8][      14 /       19]	 Time: 0.162  DataTime: 0.001    Err_G: 3.0110  Err_D: 0.2561	
+Epoch: [8][      15 /       19]	 Time: 0.461  DataTime: 0.377    Err_G: 6.3846  Err_D: 0.0547	
+Epoch: [8][      16 /       19]	 Time: 2.036  DataTime: 1.952    Err_G: 10.2317  Err_D: 0.0038	
+Epoch: [8][      17 /       19]	 Time: 0.304  DataTime: 0.210    Err_G: 8.5368  Err_D: 0.2814	
+Epoch: [8][      18 /       19]	 Time: 0.164  DataTime: 0.001    Err_G: 7.4079  Err_D: 0.0818	
+Epoch: [8][      19 /       19]	 Time: 0.587  DataTime: 0.499    Err_G: 6.8498  Err_D: 0.0235	
+Saved checkpoint: 8	
+End of epoch 8 / 20 	 Time Taken: 17.438	
+Epoch: [9][       0 /       19]	 Time: 0.172  DataTime: 0.013    Err_G: 6.0297  Err_D: 0.1267	
+Epoch: [9][       1 /       19]	 Time: 0.092  DataTime: 0.001    Err_G: 4.8988  Err_D: 0.1135	
+Epoch: [9][       2 /       19]	 Time: 0.167  DataTime: 0.001    Err_G: 2.8296  Err_D: 0.4972	
+Epoch: [9][       3 /       19]	 Time: 0.166  DataTime: 0.001    Err_G: 10.2025  Err_D: 0.0442	
+Epoch: [9][       4 /       19]	 Time: 2.316  DataTime: 2.232    Err_G: 13.2873  Err_D: 0.0672	
+Epoch: [9][       5 /       19]	 Time: 0.173  DataTime: 0.089    Err_G: 9.1362  Err_D: 0.0040	
+Epoch: [9][       6 /       19]	 Time: 0.167  DataTime: 0.024    Err_G: 7.7033  Err_D: 0.0915	
+Epoch: [9][       7 /       19]	 Time: 0.166  DataTime: 0.075    Err_G: 5.2925  Err_D: 0.0688	
+Epoch: [9][       8 /       19]	 Time: 2.006  DataTime: 1.921    Err_G: 8.1378  Err_D: 0.0922	
+Epoch: [9][       9 /       19]	 Time: 0.166  DataTime: 0.003    Err_G: 7.7744  Err_D: 0.0129	
+Epoch: [9][      10 /       19]	 Time: 0.661  DataTime: 0.578    Err_G: 6.4266  Err_D: 0.1475	
+Epoch: [9][      11 /       19]	 Time: 0.396  DataTime: 0.314    Err_G: 8.2083  Err_D: 0.0055	
+Epoch: [9][      12 /       19]	 Time: 1.345  DataTime: 1.261    Err_G: 6.3395  Err_D: 0.2543	
+Epoch: [9][      13 /       19]	 Time: 0.517  DataTime: 0.434    Err_G: 7.8689  Err_D: 0.0094	
+Epoch: [9][      14 /       19]	 Time: 0.898  DataTime: 0.811    Err_G: 6.0161  Err_D: 0.0837	
+Epoch: [9][      15 /       19]	 Time: 0.316  DataTime: 0.233    Err_G: 5.9285  Err_D: 0.0260	
+Epoch: [9][      16 /       19]	 Time: 1.137  DataTime: 1.053    Err_G: 7.6856  Err_D: 0.0098	
+Epoch: [9][      17 /       19]	 Time: 0.406  DataTime: 0.314    Err_G: 8.1103  Err_D: 0.0068	
+Epoch: [9][      18 /       19]	 Time: 1.041  DataTime: 0.957    Err_G: 11.1371  Err_D: 0.0002	
+Epoch: [9][      19 /       19]	 Time: 0.166  DataTime: 0.001    Err_G: 8.9324  Err_D: 0.7515	
+Saved checkpoint: 9	
+End of epoch 9 / 20 	 Time Taken: 17.176	
+Epoch: [10][       0 /       19]	 Time: 0.163  DataTime: 0.007    Err_G: 1.1544  Err_D: 1.2608	
+Epoch: [10][       1 /       19]	 Time: 0.090  DataTime: 0.000    Err_G: 10.3221  Err_D: 0.0008	
+Epoch: [10][       2 /       19]	 Time: 0.165  DataTime: 0.001    Err_G: 11.0156  Err_D: 0.6520	
+Epoch: [10][       3 /       19]	 Time: 0.167  DataTime: 0.001    Err_G: 8.0240  Err_D: 0.0271	
+Epoch: [10][       4 /       19]	 Time: 2.114  DataTime: 2.030    Err_G: 6.1518  Err_D: 0.0546	
+Epoch: [10][       5 /       19]	 Time: 0.417  DataTime: 0.333    Err_G: 2.8227  Err_D: 0.4891	
+Epoch: [10][       6 /       19]	 Time: 0.344  DataTime: 0.260    Err_G: 9.0542  Err_D: 0.0036	
+Epoch: [10][       7 /       19]	 Time: 0.200  DataTime: 0.117    Err_G: 9.3564  Err_D: 0.0079	
+Epoch: [10][       8 /       19]	 Time: 1.603  DataTime: 1.519    Err_G: 12.6284  Err_D: 0.1280	
+Epoch: [10][       9 /       19]	 Time: 0.595  DataTime: 0.512    Err_G: 9.3842  Err_D: 0.0024	
+Epoch: [10][      10 /       19]	 Time: 0.551  DataTime: 0.469    Err_G: 8.0280  Err_D: 0.0035	
+Epoch: [10][      11 /       19]	 Time: 0.166  DataTime: 0.001    Err_G: 9.6152  Err_D: 0.0050	
+Epoch: [10][      12 /       19]	 Time: 1.254  DataTime: 1.171    Err_G: 6.5174  Err_D: 0.0175	
+Epoch: [10][      13 /       19]	 Time: 0.803  DataTime: 0.719    Err_G: 9.4133  Err_D: 0.4665	
+Epoch: [10][      14 /       19]	 Time: 0.733  DataTime: 0.648    Err_G: 6.3149  Err_D: 0.0309	
+Epoch: [10][      15 /       19]	 Time: 0.215  DataTime: 0.131    Err_G: 2.1609  Err_D: 0.5683	
+Epoch: [10][      16 /       19]	 Time: 1.046  DataTime: 0.962    Err_G: 6.6812  Err_D: 0.4624	
+Epoch: [10][      17 /       19]	 Time: 0.665  DataTime: 0.566    Err_G: 12.3497  Err_D: 0.1350	
+Epoch: [10][      18 /       19]	 Time: 1.268  DataTime: 1.184    Err_G: 13.3206  Err_D: 0.0472	
+Epoch: [10][      19 /       19]	 Time: 0.167  DataTime: 0.001    Err_G: 10.5160  Err_D: 0.0043	
+Saved checkpoint: 10	
+End of epoch 10 / 20 	 Time Taken: 17.345	
+Epoch: [11][       0 /       19]	 Time: 0.183  DataTime: 0.015    Err_G: 10.5336  Err_D: 0.0043	
+Epoch: [11][       1 /       19]	 Time: 0.093  DataTime: 0.000    Err_G: 10.9843  Err_D: 0.0002	
+Epoch: [11][       2 /       19]	 Time: 0.171  DataTime: 0.000    Err_G: 10.0839  Err_D: 0.0138	
+Epoch: [11][       3 /       19]	 Time: 0.174  DataTime: 0.000    Err_G: 5.9181  Err_D: 0.0235	
+Epoch: [11][       4 /       19]	 Time: 2.101  DataTime: 2.017    Err_G: 9.5804  Err_D: 0.0022	
+Epoch: [11][       5 /       19]	 Time: 0.363  DataTime: 0.280    Err_G: 7.7333  Err_D: 0.0093	
+Epoch: [11][       6 /       19]	 Time: 0.160  DataTime: 0.050    Err_G: 10.9742  Err_D: 0.0142	
+Epoch: [11][       7 /       19]	 Time: 0.164  DataTime: 0.001    Err_G: 9.7995  Err_D: 0.0013	
+Epoch: [11][       8 /       19]	 Time: 2.441  DataTime: 2.357    Err_G: 10.1953  Err_D: 0.0078	
+Epoch: [11][       9 /       19]	 Time: 0.166  DataTime: 0.001    Err_G: 6.9519  Err_D: 0.0587	
+Epoch: [11][      10 /       19]	 Time: 0.168  DataTime: 0.001    Err_G: 5.2106  Err_D: 0.1372	
+Epoch: [11][      11 /       19]	 Time: 0.263  DataTime: 0.181    Err_G: 6.9679  Err_D: 0.0292	
+Epoch: [11][      12 /       19]	 Time: 2.157  DataTime: 2.074    Err_G: 6.1446  Err_D: 0.2426	
+Epoch: [11][      13 /       19]	 Time: 0.164  DataTime: 0.001    Err_G: 7.4539  Err_D: 0.0302	
+Epoch: [11][      14 /       19]	 Time: 0.166  DataTime: 0.001    Err_G: 7.0859  Err_D: 0.0765	
+Epoch: [11][      15 /       19]	 Time: 0.242  DataTime: 0.159    Err_G: 7.1545  Err_D: 0.4543	
+Epoch: [11][      16 /       19]	 Time: 2.307  DataTime: 2.222    Err_G: 4.4933  Err_D: 0.2022	
+Epoch: [11][      17 /       19]	 Time: 0.460  DataTime: 0.364    Err_G: 8.5892  Err_D: 0.0058	
+Epoch: [11][      18 /       19]	 Time: 0.160  DataTime: 0.001    Err_G: 9.9702  Err_D: 0.0050	
+Epoch: [11][      19 /       19]	 Time: 0.171  DataTime: 0.000    Err_G: 8.3853  Err_D: 0.0012	
+Saved checkpoint: 11	
+End of epoch 11 / 20 	 Time Taken: 16.839	
+Epoch: [12][       0 /       19]	 Time: 0.158  DataTime: 0.001    Err_G: 8.8231  Err_D: 0.0342	
+Epoch: [12][       1 /       19]	 Time: 0.090  DataTime: 0.000    Err_G: 8.1831  Err_D: 0.0047	
+Epoch: [12][       2 /       19]	 Time: 0.166  DataTime: 0.000    Err_G: 8.2967  Err_D: 0.0502	
+Epoch: [12][       3 /       19]	 Time: 0.169  DataTime: 0.000    Err_G: 3.5280  Err_D: 0.3399	
+Epoch: [12][       4 /       19]	 Time: 2.480  DataTime: 2.396    Err_G: 12.5054  Err_D: 0.0445	
+Epoch: [12][       5 /       19]	 Time: 0.166  DataTime: 0.002    Err_G: 11.8868  Err_D: 0.1132	
+Epoch: [12][       6 /       19]	 Time: 0.168  DataTime: 0.001    Err_G: 11.9567  Err_D: 0.0288	
+Epoch: [12][       7 /       19]	 Time: 0.170  DataTime: 0.001    Err_G: 10.3180  Err_D: 0.1157	
+Epoch: [12][       8 /       19]	 Time: 1.864  DataTime: 1.781    Err_G: 9.7637  Err_D: 0.0539	
+Epoch: [12][       9 /       19]	 Time: 0.651  DataTime: 0.569    Err_G: 10.3772  Err_D: 0.0013	
+Epoch: [12][      10 /       19]	 Time: 0.389  DataTime: 0.305    Err_G: 7.8065  Err_D: 0.0152	
+Epoch: [12][      11 /       19]	 Time: 0.164  DataTime: 0.023    Err_G: 9.3969  Err_D: 0.0189	
+Epoch: [12][      12 /       19]	 Time: 1.639  DataTime: 1.557    Err_G: 8.6811  Err_D: 0.0094	
+Epoch: [12][      13 /       19]	 Time: 0.846  DataTime: 0.763    Err_G: 7.5986  Err_D: 0.1778	
+Epoch: [12][      14 /       19]	 Time: 0.327  DataTime: 0.243    Err_G: 10.3137  Err_D: 0.0840	
+Epoch: [12][      15 /       19]	 Time: 0.192  DataTime: 0.108    Err_G: 10.4078  Err_D: 0.0055	
+Epoch: [12][      16 /       19]	 Time: 1.696  DataTime: 1.612    Err_G: 9.2416  Err_D: 0.0717	
+Epoch: [12][      17 /       19]	 Time: 1.089  DataTime: 0.996    Err_G: 10.1520  Err_D: 0.0027	
+Epoch: [12][      18 /       19]	 Time: 0.201  DataTime: 0.116    Err_G: 5.9884  Err_D: 0.2165	
+Epoch: [12][      19 /       19]	 Time: 0.261  DataTime: 0.177    Err_G: 7.9382  Err_D: 0.2781	
+Saved checkpoint: 12	
+End of epoch 12 / 20 	 Time Taken: 17.326	
+Epoch: [13][       0 /       19]	 Time: 0.162  DataTime: 0.001    Err_G: 6.3464  Err_D: 0.0404	
+Epoch: [13][       1 /       19]	 Time: 0.092  DataTime: 0.001    Err_G: 5.6124  Err_D: 0.0331	
+Epoch: [13][       2 /       19]	 Time: 0.167  DataTime: 0.001    Err_G: 5.6820  Err_D: 0.1065	
+Epoch: [13][       3 /       19]	 Time: 0.166  DataTime: 0.001    Err_G: 7.0423  Err_D: 0.0245	
+Epoch: [13][       4 /       19]	 Time: 2.867  DataTime: 2.780    Err_G: 6.3714  Err_D: 0.0317	
+Epoch: [13][       5 /       19]	 Time: 0.164  DataTime: 0.001    Err_G: 10.3155  Err_D: 0.0016	
+Epoch: [13][       6 /       19]	 Time: 0.164  DataTime: 0.001    Err_G: 12.3945  Err_D: 0.0028	
+Epoch: [13][       7 /       19]	 Time: 0.165  DataTime: 0.001    Err_G: 9.1560  Err_D: 0.0037	
+Epoch: [13][       8 /       19]	 Time: 2.788  DataTime: 2.703    Err_G: 7.3776  Err_D: 0.0057	
+Epoch: [13][       9 /       19]	 Time: 0.167  DataTime: 0.034    Err_G: 6.4372  Err_D: 0.0531	
+Epoch: [13][      10 /       19]	 Time: 0.352  DataTime: 0.269    Err_G: 8.2538  Err_D: 0.0056	
+Epoch: [13][      11 /       19]	 Time: 0.214  DataTime: 0.131    Err_G: 5.3188  Err_D: 0.4017	
+Epoch: [13][      12 /       19]	 Time: 2.197  DataTime: 2.113    Err_G: 4.5005  Err_D: 0.0803	
+Epoch: [13][      13 /       19]	 Time: 0.226  DataTime: 0.141    Err_G: 5.0586  Err_D: 0.2689	
+Epoch: [13][      14 /       19]	 Time: 0.503  DataTime: 0.419    Err_G: 6.6002  Err_D: 0.0264	
+Epoch: [13][      15 /       19]	 Time: 0.167  DataTime: 0.001    Err_G: 10.3358  Err_D: 0.0144	
+Epoch: [13][      16 /       19]	 Time: 1.661  DataTime: 1.577    Err_G: 7.7313  Err_D: 0.0110	
+Epoch: [13][      17 /       19]	 Time: 0.957  DataTime: 0.864    Err_G: 9.6153  Err_D: 0.0022	
+Epoch: [13][      18 /       19]	 Time: 0.190  DataTime: 0.105    Err_G: 6.5962  Err_D: 0.0461	
+Epoch: [13][      19 /       19]	 Time: 0.165  DataTime: 0.001    Err_G: 9.3805  Err_D: 0.0154	
+Saved checkpoint: 13	
+End of epoch 13 / 20 	 Time Taken: 18.181	
+Epoch: [14][       0 /       19]	 Time: 0.168  DataTime: 0.001    Err_G: 8.2961  Err_D: 0.0042	
+Epoch: [14][       1 /       19]	 Time: 0.091  DataTime: 0.001    Err_G: 6.7088  Err_D: 0.0129	
+Epoch: [14][       2 /       19]	 Time: 0.166  DataTime: 0.000    Err_G: 5.3535  Err_D: 0.0265	
+Epoch: [14][       3 /       19]	 Time: 0.165  DataTime: 0.001    Err_G: 5.5760  Err_D: 0.0305	
+Epoch: [14][       4 /       19]	 Time: 2.103  DataTime: 2.019    Err_G: 5.1336  Err_D: 0.2769	
+Epoch: [14][       5 /       19]	 Time: 0.169  DataTime: 0.049    Err_G: 3.7242  Err_D: 0.1212	
+Epoch: [14][       6 /       19]	 Time: 0.425  DataTime: 0.342    Err_G: 4.3114  Err_D: 0.1141	
+Epoch: [14][       7 /       19]	 Time: 0.164  DataTime: 0.048    Err_G: 11.6224  Err_D: 0.0805	
+Epoch: [14][       8 /       19]	 Time: 2.108  DataTime: 2.024    Err_G: 10.6679  Err_D: 0.3912	
+Epoch: [14][       9 /       19]	 Time: 0.252  DataTime: 0.168    Err_G: 3.3032  Err_D: 0.1876	
+Epoch: [14][      10 /       19]	 Time: 0.698  DataTime: 0.615    Err_G: 8.3671  Err_D: 0.0102	
+Epoch: [14][      11 /       19]	 Time: 0.164  DataTime: 0.001    Err_G: 9.2826  Err_D: 0.0018	
+Epoch: [14][      12 /       19]	 Time: 1.493  DataTime: 1.409    Err_G: 8.3802  Err_D: 0.0017	
+Epoch: [14][      13 /       19]	 Time: 0.163  DataTime: 0.058    Err_G: 8.5952  Err_D: 0.0019	
+Epoch: [14][      14 /       19]	 Time: 1.200  DataTime: 1.115    Err_G: 9.1902  Err_D: 0.0569	
+Epoch: [14][      15 /       19]	 Time: 0.164  DataTime: 0.001    Err_G: 6.9861  Err_D: 0.0136	
+Epoch: [14][      16 /       19]	 Time: 1.094  DataTime: 1.008    Err_G: 5.0875  Err_D: 0.1145	
+Epoch: [14][      17 /       19]	 Time: 0.597  DataTime: 0.501    Err_G: 5.8096  Err_D: 0.0196	
+Epoch: [14][      18 /       19]	 Time: 1.224  DataTime: 1.138    Err_G: 5.5834  Err_D: 0.0360	
+Epoch: [14][      19 /       19]	 Time: 0.171  DataTime: 0.073    Err_G: 6.2953  Err_D: 0.0079	
+Saved checkpoint: 14	
+End of epoch 14 / 20 	 Time Taken: 17.287	
+Epoch: [15][       0 /       19]	 Time: 0.159  DataTime: 0.001    Err_G: 6.6952  Err_D: 0.0446	
+Epoch: [15][       1 /       19]	 Time: 0.090  DataTime: 0.000    Err_G: 7.7995  Err_D: 0.0200	
+Epoch: [15][       2 /       19]	 Time: 0.166  DataTime: 0.000    Err_G: 5.5471  Err_D: 0.0173	
+Epoch: [15][       3 /       19]	 Time: 0.166  DataTime: 0.001    Err_G: 8.1260  Err_D: 0.0032	
+Epoch: [15][       4 /       19]	 Time: 2.330  DataTime: 2.246    Err_G: 6.6299  Err_D: 0.0158	
+Epoch: [15][       5 /       19]	 Time: 0.167  DataTime: 0.001    Err_G: 8.4725  Err_D: 0.1253	
+Epoch: [15][       6 /       19]	 Time: 0.165  DataTime: 0.003    Err_G: 6.0363  Err_D: 0.1732	
+Epoch: [15][       7 /       19]	 Time: 0.255  DataTime: 0.171    Err_G: 3.7415  Err_D: 0.1186	
+Epoch: [15][       8 /       19]	 Time: 2.192  DataTime: 2.109    Err_G: 8.0658  Err_D: 0.0023	
+Epoch: [15][       9 /       19]	 Time: 0.495  DataTime: 0.412    Err_G: 9.3748  Err_D: 0.0231	
+Epoch: [15][      10 /       19]	 Time: 0.165  DataTime: 0.001    Err_G: 8.5670  Err_D: 0.0098	
+Epoch: [15][      11 /       19]	 Time: 0.168  DataTime: 0.001    Err_G: 6.9597  Err_D: 0.0063	
+Epoch: [15][      12 /       19]	 Time: 2.044  DataTime: 1.961    Err_G: 9.0879  Err_D: 0.2340	
+Epoch: [15][      13 /       19]	 Time: 0.581  DataTime: 0.499    Err_G: 1.9621  Err_D: 0.5608	
+Epoch: [15][      14 /       19]	 Time: 0.249  DataTime: 0.164    Err_G: 12.4381  Err_D: 0.1775	
+Epoch: [15][      15 /       19]	 Time: 0.168  DataTime: 0.001    Err_G: 11.9697  Err_D: 0.0226	
+Epoch: [15][      16 /       19]	 Time: 1.693  DataTime: 1.608    Err_G: 8.3074  Err_D: 0.0216	
+Epoch: [15][      17 /       19]	 Time: 0.595  DataTime: 0.500    Err_G: 9.8864  Err_D: 0.0594	
+Epoch: [15][      18 /       19]	 Time: 0.471  DataTime: 0.386    Err_G: 7.7935  Err_D: 0.0071	
+Epoch: [15][      19 /       19]	 Time: 0.165  DataTime: 0.001    Err_G: 7.7677  Err_D: 0.0067	
+Saved checkpoint: 15	
+End of epoch 15 / 20 	 Time Taken: 17.153	
+Epoch: [16][       0 /       19]	 Time: 0.164  DataTime: 0.007    Err_G: 4.3420  Err_D: 0.1213	
+Epoch: [16][       1 /       19]	 Time: 0.091  DataTime: 0.000    Err_G: 7.4965  Err_D: 0.0039	
+Epoch: [16][       2 /       19]	 Time: 0.169  DataTime: 0.001    Err_G: 9.4992  Err_D: 0.0090	
+Epoch: [16][       3 /       19]	 Time: 0.167  DataTime: 0.001    Err_G: 8.2471  Err_D: 0.0800	
+Epoch: [16][       4 /       19]	 Time: 2.213  DataTime: 2.129    Err_G: 7.0019  Err_D: 0.0120	
+Epoch: [16][       5 /       19]	 Time: 0.511  DataTime: 0.428    Err_G: 8.3814  Err_D: 0.0083	
+Epoch: [16][       6 /       19]	 Time: 0.207  DataTime: 0.123    Err_G: 8.7606  Err_D: 0.0385	
+Epoch: [16][       7 /       19]	 Time: 0.300  DataTime: 0.218    Err_G: 9.3502  Err_D: 0.0084	
+Epoch: [16][       8 /       19]	 Time: 1.863  DataTime: 1.779    Err_G: 6.3458  Err_D: 0.0359	
+Epoch: [16][       9 /       19]	 Time: 0.264  DataTime: 0.182    Err_G: 10.0936  Err_D: 0.0056	
+Epoch: [16][      10 /       19]	 Time: 0.317  DataTime: 0.233    Err_G: 7.9103  Err_D: 0.0403	
+Epoch: [16][      11 /       19]	 Time: 0.583  DataTime: 0.500    Err_G: 6.3952  Err_D: 0.0360	
+Epoch: [16][      12 /       19]	 Time: 1.504  DataTime: 1.421    Err_G: 4.0487  Err_D: 0.0991	
+Epoch: [16][      13 /       19]	 Time: 0.280  DataTime: 0.197    Err_G: 5.8539  Err_D: 0.4104	
+Epoch: [16][      14 /       19]	 Time: 0.473  DataTime: 0.389    Err_G: 7.1009  Err_D: 0.0076	
+Epoch: [16][      15 /       19]	 Time: 0.702  DataTime: 0.618    Err_G: 4.6280  Err_D: 0.0563	
+Epoch: [16][      16 /       19]	 Time: 1.534  DataTime: 1.448    Err_G: 4.7694  Err_D: 0.1201	
+Epoch: [16][      17 /       19]	 Time: 0.174  DataTime: 0.047    Err_G: 5.7261  Err_D: 0.0418	
+Epoch: [16][      18 /       19]	 Time: 0.407  DataTime: 0.323    Err_G: 8.0570  Err_D: 0.0529	
+Epoch: [16][      19 /       19]	 Time: 0.831  DataTime: 0.743    Err_G: 7.1200  Err_D: 0.3510	
+Saved checkpoint: 16	
+End of epoch 16 / 20 	 Time Taken: 17.507	
+Epoch: [17][       0 /       19]	 Time: 0.168  DataTime: 0.007    Err_G: 4.3930  Err_D: 0.1613	
+Epoch: [17][       1 /       19]	 Time: 0.088  DataTime: 0.000    Err_G: 6.7540  Err_D: 0.0126	
+Epoch: [17][       2 /       19]	 Time: 0.162  DataTime: 0.001    Err_G: 5.5699  Err_D: 0.0372	
+Epoch: [17][       3 /       19]	 Time: 0.164  DataTime: 0.001    Err_G: 7.6008  Err_D: 0.0380	
+Epoch: [17][       4 /       19]	 Time: 2.210  DataTime: 2.127    Err_G: 10.4130  Err_D: 0.0228	
+Epoch: [17][       5 /       19]	 Time: 0.164  DataTime: 0.052    Err_G: 7.9232  Err_D: 0.0031	
+Epoch: [17][       6 /       19]	 Time: 0.195  DataTime: 0.112    Err_G: 5.6231  Err_D: 0.0230	
+Epoch: [17][       7 /       19]	 Time: 0.165  DataTime: 0.066    Err_G: 7.3663  Err_D: 0.0080	
+Epoch: [17][       8 /       19]	 Time: 2.393  DataTime: 2.310    Err_G: 6.0242  Err_D: 0.0140	
+Epoch: [17][       9 /       19]	 Time: 0.165  DataTime: 0.071    Err_G: 4.8407  Err_D: 0.0392	
+Epoch: [17][      10 /       19]	 Time: 0.177  DataTime: 0.093    Err_G: 10.0046  Err_D: 0.6796	
+Epoch: [17][      11 /       19]	 Time: 0.271  DataTime: 0.187    Err_G: 0.2954  Err_D: 2.9543	
+Epoch: [17][      12 /       19]	 Time: 2.457  DataTime: 2.373    Err_G: 21.3075  Err_D: 3.1909	
+Epoch: [17][      13 /       19]	 Time: 0.166  DataTime: 0.022    Err_G: 16.8921  Err_D: 0.0215	
+Epoch: [17][      14 /       19]	 Time: 0.171  DataTime: 0.001    Err_G: 10.5938  Err_D: 0.0129	
+Epoch: [17][      15 /       19]	 Time: 0.169  DataTime: 0.001    Err_G: 7.1314  Err_D: 0.0622	
+Epoch: [17][      16 /       19]	 Time: 2.210  DataTime: 2.124    Err_G: 7.1276  Err_D: 0.0311	
+Epoch: [17][      17 /       19]	 Time: 0.451  DataTime: 0.358    Err_G: 6.9261  Err_D: 0.1023	
+Epoch: [17][      18 /       19]	 Time: 0.159  DataTime: 0.001    Err_G: 4.0884  Err_D: 0.3415	
+Epoch: [17][      19 /       19]	 Time: 0.169  DataTime: 0.001    Err_G: 8.6082  Err_D: 0.0067	
+Saved checkpoint: 17	
+End of epoch 17 / 20 	 Time Taken: 16.939	
+Epoch: [18][       0 /       19]	 Time: 0.165  DataTime: 0.007    Err_G: 9.6535  Err_D: 0.0134	
+Epoch: [18][       1 /       19]	 Time: 0.090  DataTime: 0.000    Err_G: 7.0845  Err_D: 0.0333	
+Epoch: [18][       2 /       19]	 Time: 0.168  DataTime: 0.000    Err_G: 9.7329  Err_D: 0.0740	
+Epoch: [18][       3 /       19]	 Time: 0.169  DataTime: 0.001    Err_G: 8.4012  Err_D: 0.0031	
+Epoch: [18][       4 /       19]	 Time: 2.287  DataTime: 2.204    Err_G: 5.4340  Err_D: 0.1165	
+Epoch: [18][       5 /       19]	 Time: 0.163  DataTime: 0.064    Err_G: 9.1248  Err_D: 0.0081	
+Epoch: [18][       6 /       19]	 Time: 0.166  DataTime: 0.000    Err_G: 10.0948  Err_D: 0.0238	
+Epoch: [18][       7 /       19]	 Time: 0.165  DataTime: 0.001    Err_G: 5.3416  Err_D: 0.1945	
+Epoch: [18][       8 /       19]	 Time: 2.402  DataTime: 2.318    Err_G: 9.6818  Err_D: 0.0337	
+Epoch: [18][       9 /       19]	 Time: 0.163  DataTime: 0.001    Err_G: 3.7464  Err_D: 0.2799	
+Epoch: [18][      10 /       19]	 Time: 0.164  DataTime: 0.001    Err_G: 7.9678  Err_D: 0.0401	
+Epoch: [18][      11 /       19]	 Time: 0.303  DataTime: 0.219    Err_G: 9.6713  Err_D: 0.0028	
+Epoch: [18][      12 /       19]	 Time: 2.096  DataTime: 2.012    Err_G: 9.6234  Err_D: 0.0067	
+Epoch: [18][      13 /       19]	 Time: 0.358  DataTime: 0.274    Err_G: 8.1453  Err_D: 0.2142	
+Epoch: [18][      14 /       19]	 Time: 0.167  DataTime: 0.042    Err_G: 7.7197  Err_D: 0.1136	
+Epoch: [18][      15 /       19]	 Time: 0.342  DataTime: 0.258    Err_G: 3.6873  Err_D: 0.1833	
+Epoch: [18][      16 /       19]	 Time: 2.384  DataTime: 2.299    Err_G: 3.8194  Err_D: 0.3449	
+Epoch: [18][      17 /       19]	 Time: 0.171  DataTime: 0.001    Err_G: 7.8752  Err_D: 0.0033	
+Epoch: [18][      18 /       19]	 Time: 0.283  DataTime: 0.199    Err_G: 6.9837  Err_D: 0.0453	
+Epoch: [18][      19 /       19]	 Time: 0.167  DataTime: 0.001    Err_G: 7.6340  Err_D: 0.0075	
+Saved checkpoint: 18	
+End of epoch 18 / 20 	 Time Taken: 17.021	
+Epoch: [19][       0 /       19]	 Time: 0.166  DataTime: 0.007    Err_G: 4.5309  Err_D: 0.1054	
+Epoch: [19][       1 /       19]	 Time: 0.090  DataTime: 0.000    Err_G: 6.6584  Err_D: 0.0120	
+Epoch: [19][       2 /       19]	 Time: 0.167  DataTime: 0.000    Err_G: 7.3734  Err_D: 0.0190	
+Epoch: [19][       3 /       19]	 Time: 0.166  DataTime: 0.001    Err_G: 6.3188  Err_D: 0.1506	
+Epoch: [19][       4 /       19]	 Time: 1.993  DataTime: 1.910    Err_G: 4.2716  Err_D: 0.1868	
+Epoch: [19][       5 /       19]	 Time: 0.482  DataTime: 0.399    Err_G: 4.8122  Err_D: 0.0592	
+Epoch: [19][       6 /       19]	 Time: 0.166  DataTime: 0.001    Err_G: 5.8485  Err_D: 0.0385	
+Epoch: [19][       7 /       19]	 Time: 0.373  DataTime: 0.291    Err_G: 7.4616  Err_D: 0.1573	
+Epoch: [19][       8 /       19]	 Time: 1.654  DataTime: 1.571    Err_G: 8.6558  Err_D: 0.0013	
+Epoch: [19][       9 /       19]	 Time: 0.729  DataTime: 0.645    Err_G: 6.9253  Err_D: 0.0112	
+Epoch: [19][      10 /       19]	 Time: 0.357  DataTime: 0.274    Err_G: 6.7426  Err_D: 0.0270	
+Epoch: [19][      11 /       19]	 Time: 0.164  DataTime: 0.035    Err_G: 7.4203  Err_D: 0.0087	
+Epoch: [19][      12 /       19]	 Time: 1.804  DataTime: 1.720    Err_G: 7.8082  Err_D: 0.3286	
+Epoch: [19][      13 /       19]	 Time: 0.612  DataTime: 0.530    Err_G: 0.7128  Err_D: 1.7546	
+Epoch: [19][      14 /       19]	 Time: 0.179  DataTime: 0.095    Err_G: 16.0380  Err_D: 3.6992	
+Epoch: [19][      15 /       19]	 Time: 0.425  DataTime: 0.342    Err_G: 2.7083  Err_D: 0.5091	
+Epoch: [19][      16 /       19]	 Time: 1.917  DataTime: 1.834    Err_G: 4.9283  Err_D: 0.2202	
+Epoch: [19][      17 /       19]	 Time: 0.174  DataTime: 0.047    Err_G: 9.8817  Err_D: 0.0007	
+Epoch: [19][      18 /       19]	 Time: 0.189  DataTime: 0.103    Err_G: 9.8136  Err_D: 0.0070	
+Epoch: [19][      19 /       19]	 Time: 0.840  DataTime: 0.756    Err_G: 6.2834  Err_D: 0.0498	
+Saved checkpoint: 19	
+End of epoch 19 / 20 	 Time Taken: 16.430	
+Epoch: [20][       0 /       19]	 Time: 0.170  DataTime: 0.005    Err_G: 7.2186  Err_D: 0.0632	
+Epoch: [20][       1 /       19]	 Time: 0.092  DataTime: 0.001    Err_G: 6.1749  Err_D: 0.0161	
+Epoch: [20][       2 /       19]	 Time: 0.169  DataTime: 0.001    Err_G: 6.4623  Err_D: 0.0621	
+Epoch: [20][       3 /       19]	 Time: 0.169  DataTime: 0.001    Err_G: 7.1997  Err_D: 0.0081	
+Epoch: [20][       4 /       19]	 Time: 2.179  DataTime: 2.096    Err_G: 5.6880  Err_D: 0.0369	
+Epoch: [20][       5 /       19]	 Time: 0.193  DataTime: 0.112    Err_G: 6.1328  Err_D: 0.0692	
+Epoch: [20][       6 /       19]	 Time: 0.239  DataTime: 0.157    Err_G: 7.6909  Err_D: 0.0212	
+Epoch: [20][       7 /       19]	 Time: 0.342  DataTime: 0.259    Err_G: 5.9423  Err_D: 0.0280	
+Epoch: [20][       8 /       19]	 Time: 1.998  DataTime: 1.914    Err_G: 7.1623  Err_D: 0.0567	
+Epoch: [20][       9 /       19]	 Time: 0.333  DataTime: 0.251    Err_G: 6.8627  Err_D: 0.5477	
+Epoch: [20][      10 /       19]	 Time: 0.436  DataTime: 0.353    Err_G: 2.5951  Err_D: 0.5296	
+Epoch: [20][      11 /       19]	 Time: 0.165  DataTime: 0.001    Err_G: 6.7878  Err_D: 0.0991	
+Epoch: [20][      12 /       19]	 Time: 1.909  DataTime: 1.826    Err_G: 7.1045  Err_D: 0.1845	
+Epoch: [20][      13 /       19]	 Time: 0.343  DataTime: 0.261    Err_G: 10.2461  Err_D: 0.0035	
+Epoch: [20][      14 /       19]	 Time: 0.514  DataTime: 0.430    Err_G: 9.3045  Err_D: 0.0024	
+Epoch: [20][      15 /       19]	 Time: 0.279  DataTime: 0.195    Err_G: 9.4609  Err_D: 0.0045	
+Epoch: [20][      16 /       19]	 Time: 1.867  DataTime: 1.782    Err_G: 7.8813  Err_D: 0.0102	
+Epoch: [20][      17 /       19]	 Time: 0.173  DataTime: 0.001    Err_G: 7.7643  Err_D: 0.0247	
+Epoch: [20][      18 /       19]	 Time: 0.664  DataTime: 0.579    Err_G: 6.1673  Err_D: 0.1155	
+Epoch: [20][      19 /       19]	 Time: 0.283  DataTime: 0.193    Err_G: 3.1461  Err_D: 0.4866	
+Saved checkpoint: 20	
+End of epoch 20 / 20 	 Time Taken: 16.305	

@@ -1,0 +1,60 @@
+{
+  gpu : 1
+  nThreads : 4
+  niter : 1
+  nz : 100
+  netG : "/workspace/checkpoints/landscape_775_net_G.t7"
+  lr : 0.0002
+  dataset : "folder"
+  fineSize : 128
+  saveIter : 1
+  netD : "/workspace/checkpoints/landscape_775_net_D.t7"
+  ngf : 160
+  noise : "normal"
+  batchSize : 64
+  display_id : 10
+  ndf : 40
+  beta1 : 0.5
+  loadSize : 129
+  name : "abstract_quarter"
+  display : 0
+  ntrain : 1242
+}
+Random Seed: 3390	
+Starting donkey with id: 3 seed: 3393
+table: 0x7f8bf8000bb0
+Starting donkey with id: 2 seed: 3392
+table: 0x7f8bf4000bb0
+Starting donkey with id: 4 seed: 3394
+table: 0x7f8bec000bb0
+Starting donkey with id: 1 seed: 3391
+table: 0x7f8bfc000bb0
+Loading train metadata from cache
+Loading train metadata from cache
+Loading train metadata from cache
+Loading train metadata from cache
+Dataset: folder	 Size: 	4968	
+Initializing generator network from /workspace/checkpoints/landscape_775_net_G.t7	
+Initializing discriminator network from /workspace/checkpoints/landscape_775_net_D.t7	
+Epoch: [1][       0 /       19]	 Time: 1.782  DataTime: 0.001    Err_G: 6.3230  Err_D: 0.8994	
+Epoch: [1][       1 /       19]	 Time: 0.099  DataTime: 0.001    Err_G: 4.0260  Err_D: 0.3378	
+Epoch: [1][       2 /       19]	 Time: 0.163  DataTime: 0.001    Err_G: 2.3413  Err_D: 0.5952	
+Epoch: [1][       3 /       19]	 Time: 0.176  DataTime: 0.001    Err_G: 3.6044  Err_D: 1.3662	
+Epoch: [1][       4 /       19]	 Time: 0.914  DataTime: 0.831    Err_G: 1.9280  Err_D: 0.4155	
+Epoch: [1][       5 /       19]	 Time: 1.557  DataTime: 1.475    Err_G: 1.0701  Err_D: 0.9430	
+Epoch: [1][       6 /       19]	 Time: 0.163  DataTime: 0.023    Err_G: 6.7771  Err_D: 0.1885	
+Epoch: [1][       7 /       19]	 Time: 0.166  DataTime: 0.011    Err_G: 7.8751  Err_D: 0.1808	
+Epoch: [1][       8 /       19]	 Time: 0.987  DataTime: 0.905    Err_G: 6.7620  Err_D: 0.2694	
+Epoch: [1][       9 /       19]	 Time: 1.450  DataTime: 1.368    Err_G: 6.0276  Err_D: 0.3247	
+Epoch: [1][      10 /       19]	 Time: 0.163  DataTime: 0.016    Err_G: 5.9373  Err_D: 0.0133	
+Epoch: [1][      11 /       19]	 Time: 0.276  DataTime: 0.192    Err_G: 4.3212  Err_D: 0.1899	
+Epoch: [1][      12 /       19]	 Time: 0.777  DataTime: 0.694    Err_G: 3.3521  Err_D: 0.1676	
+Epoch: [1][      13 /       19]	 Time: 1.587  DataTime: 1.505    Err_G: 4.2335  Err_D: 0.0800	
+Epoch: [1][      14 /       19]	 Time: 0.187  DataTime: 0.099    Err_G: 5.7711  Err_D: 0.1020	
+Epoch: [1][      15 /       19]	 Time: 0.351  DataTime: 0.267    Err_G: 5.4153  Err_D: 0.0513	
+Epoch: [1][      16 /       19]	 Time: 1.075  DataTime: 0.991    Err_G: 5.4989  Err_D: 0.0634	
+Epoch: [1][      17 /       19]	 Time: 1.173  DataTime: 1.090    Err_G: 6.7354  Err_D: 0.0068	
+Epoch: [1][      18 /       19]	 Time: 0.782  DataTime: 0.699    Err_G: 5.3031  Err_D: 0.0352	
+Epoch: [1][      19 /       19]	 Time: 0.164  DataTime: 0.038    Err_G: 5.3404  Err_D: 0.2257	
+Saved checkpoint: 1	
+End of epoch 1 / 1 	 Time Taken: 17.416	
