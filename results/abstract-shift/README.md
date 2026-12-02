@@ -8,13 +8,15 @@ Barrat’s README resumes his landscape network on abstract art for half an epoc
 
 ![Six latent points at epoch 775, after 20 to 400 updates on abstract paintings, and after 400 updates on landscapes](abstract_shift_strip.png)
 
-- **At his stated dose the change is slight.** Half an epoch of this abstract set is about 40 updates. The compositions hold and fine detail drops.
+- **At half an epoch the change is slight.** Half an epoch of this abstract set is about 40 updates. The compositions hold and fine detail drops.
 - **The flat, saturated look comes later.** Saturation falls until about 120 updates, then climbs, passes its starting value at about 200 and ends about a third above it. By then the pictures are dark silhouettes and flat colour on the original compositions.
 - **The control keeps its look.** 400 more updates on landscapes move the pixels too, but the pictures stay the same kind of landscape.
 
 `measurements.txt` has the numbers for every step.
 
-The size of Barrat’s abstract set was never published, so his half epoch cannot be converted into updates, and his starting network and his paintings were different ones. This is his procedure applied to another network. It is not a copy of his figure. The continuous run and its control were each made once.
+Barrat’s README gives the length of his abstract phase as half an epoch. In an interview of April 2018 he put the number of abstract paintings he showed the network at about 400, against 14,000 landscapes ([Bailey, “AI Art Just Got Awesome”](https://www.artnome.com/news/2018/3/29/ai-art-just-got-awesome)). Here 20 updates already show 1,280 paintings and change little, and the look arrives after about 12,800. So the effect took far more here than he describes. In November 2018 he advised a few epochs on the second set ([issue #16](https://github.com/robbiebarrat/art-DCGAN/issues/16)), which is closer to what it took.
+
+His starting network and his paintings were different ones, and the continuous run and its control were each made once. This is his procedure applied to another network. It is not a copy of his figure.
 
 ## Runs
 
