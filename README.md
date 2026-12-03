@@ -10,7 +10,7 @@ WikiArt data is for **non-commercial research** only — see [huggan/wikiart](ht
 
 ## What this reproduces
 
-This is a re-training with Barrat’s published code, not a copy of his network. The Google Drive links to his trained networks no longer resolve, so there is no original network to check the result against. His published sample grids are what is left to compare with.
+This is a re-training with Barrat’s published code, not a copy of his network. The Google Drive links to his trained networks no longer give a download, so there is no original network to check the result against. His published sample grids are what is left to compare with.
 
 | | Barrat, August 2017 | This recipe |
 |---|---|---|
